@@ -1,0 +1,140 @@
+﻿@import '@fontsource-variable/inter/wght.css';
+
+/*
+ * Scoped design foundation for non-landing application pages.
+ *
+ * theme.css remains the active runtime token source. index.css and theme.css
+ * are also used by the landing page and stay unchanged. design-system/tokens.css
+ * is not imported by the app entry point. These aliases intentionally exist
+ * only inside non-landing layout roots and map to the active theme tokens.
+ */
+:where(
+  .public-layout__main:not(:has(.home-app, .home-browse-page, .home-search-page, .civic-dashboard)),
+  .dashboard-app-shell:not(:has(.home-app, .civic-dashboard)) .dashboard-app-outlet
+) {
+  --app-font-family: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --app-background: var(--bg);
+  --app-surface: var(--surface);
+  --app-border: var(--line);
+  --app-text: var(--text);
+  --app-muted: var(--muted);
+  --app-primary: var(--primary);
+  --app-selected-background: var(--selected-bg);
+  --app-selected-text: var(--selected-text);
+  --app-focus: var(--primary);
+  --app-shadow: var(--shadow);
+  --app-control-radius: 12px;
+  --app-field-gap: 8px;
+  --app-color-scheme: light;
+  font-family: var(--app-font-family);
+}
+
+html[data-theme='dark'] :where(
+  .public-layout__main:not(:has(.home-app, .home-browse-page, .home-search-page, .civic-dashboard)),
+  .dashboard-app-shell:not(:has(.home-app, .civic-dashboard)) .dashboard-app-outlet
+) {
+  --app-color-scheme: dark;
+}
+
+/* Normalize typeface use while preserving each page's existing type scale. */
+.public-layout__main:not(:has(.home-app, .home-browse-page, .home-search-page, .civic-dashboard))
+  :where(*:not(code, pre, kbd, samp, svg)),
+.dashboard-app-shell:not(:has(.home-app, .civic-dashboard)) .dashboard-app-outlet
+  :where(*:not(code, pre, kbd, samp, svg)) {
+  font-family: var(--app-font-family);
+}
+
+.public-layout__main:not(:has(.home-app, .home-browse-page, .home-search-page, .civic-dashboard))
+  :where(h1, h2, h3),
+.dashboard-app-shell:not(:has(.home-app, .civic-dashboard)) .dashboard-app-outlet
+  :where(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+/* Shared controls use the active palette and a common field rhythm. */
+.public-layout__main:not(:has(.home-app, .home-browse-page, .home-search-page, .civic-dashboard))
+  :where(.input, .field__input, .field__select, .field__textarea, .search-input__field),
+.dashboard-app-shell:not(:has(.home-app, .civic-dashboard)) .dashboard-app-outlet
+  :where(.input, .field__input, .field__select, .field__textarea, .search-input__field) {
+  min-height: 44px;
+  border-color: var(--app-border);
+  border-radius: var(--app-control-radius);
+  color: var(--app-text);
+  background-color: var(--app-surface);
+}
+
+.public-layout__main:not(:has(.home-app, .home-browse-page, .home-search-page, .civic-dashboard))
+  :where(.field__input--sm, .field__select--sm),
+.dashboard-app-shell:not(:has(.home-app, .civic-dashboard)) .dashboard-app-outlet
+  :where(.field__input--sm, .field__select--sm) {
+  height: 44px;
+}
+
+.public-layout__main:not(:has(.home-app, .home-browse-page, .home-search-page, .civic-dashboard)) .field,
+.dashboard-app-shell:not(:has(.home-app, .civic-dashboard)) .dashboard-app-outlet .field {
+  gap: var(--app-field-gap);
+}
+
+.public-layout__main:not(:has(.home-app, .home-browse-page, .home-search-page, .civic-dashboard))
+  :where(input, select, textarea, button),
+.dashboard-app-shell:not(:has(.home-app, .civic-dashboard)) .dashboard-app-outlet
+  :where(input, select, textarea, button) {
+  color-scheme: var(--app-color-scheme) !important;
+}
+
+.public-layout__main:not(:has(.home-app, .home-browse-page, .home-search-page, .civic-dashboard))
+  :where(input[type='checkbox'], input[type='radio']),
+.dashboard-app-shell:not(:has(.home-app, .civic-dashboard)) .dashboard-app-outlet
+  :where(input[type='checkbox'], input[type='radio']) {
+  accent-color: var(--app-primary);
+}
+
+/* Restore a clear keyboard ring where component styles suppress outlines. */
+.public-layout__main:not(:has(.home-app, .home-browse-page, .home-search-page, .civic-dashboard))
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible,
+.dashboard-app-shell:not(:has(.home-app, .civic-dashboard)) .dashboard-app-outlet
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+.public-layout__main:not(:has(.home-app, .home-browse-page, .home-search-page, .civic-dashboard))
+  :where(.btn--sm, .field__password-toggle, .search-input__clear),
+.dashboard-app-shell:not(:has(.home-app, .civic-dashboard)) .dashboard-app-outlet
+  :where(.btn--sm, .field__password-toggle, .search-input__clear) {
+  min-height: 44px;
+}
+
+.public-layout__main:not(:has(.home-app, .home-browse-page, .home-search-page, .civic-dashboard))
+  :where(.field__password-toggle, .search-input__clear),
+.dashboard-app-shell:not(:has(.home-app, .civic-dashboard)) .dashboard-app-outlet
+  :where(.field__password-toggle, .search-input__clear) {
+  min-width: 44px;
+}
+
+.public-layout__main:not(:has(.home-app, .home-browse-page, .home-search-page, .civic-dashboard))
+  :where(.btn--primary, .btn--primary-elevated),
+.dashboard-app-shell:not(:has(.home-app, .civic-dashboard)) .dashboard-app-outlet
+  :where(.btn--primary, .btn--primary-elevated) {
+  box-shadow: var(--app-shadow);
+}
+
+.public-layout__main:not(:has(.home-app, .home-browse-page, .home-search-page, .civic-dashboard)) .btn--secondary:hover:not(:disabled),
+.dashboard-app-shell:not(:has(.home-app, .civic-dashboard)) .dashboard-app-outlet .btn--secondary:hover:not(:disabled) {
+  color: var(--app-selected-text);
+  background: var(--app-selected-background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-layout__main:not(:has(.home-app, .home-browse-page, .home-search-page, .civic-dashboard)) *,
+  .public-layout__main:not(:has(.home-app, .home-browse-page, .home-search-page, .civic-dashboard)) *::before,
+  .public-layout__main:not(:has(.home-app, .home-browse-page, .home-search-page, .civic-dashboard)) *::after,
+  .dashboard-app-shell:not(:has(.home-app, .civic-dashboard)) .dashboard-app-outlet *,
+  .dashboard-app-shell:not(:has(.home-app, .civic-dashboard)) .dashboard-app-outlet *::before,
+  .dashboard-app-shell:not(:has(.home-app, .civic-dashboard)) .dashboard-app-outlet *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
