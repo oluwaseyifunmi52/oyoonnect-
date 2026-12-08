@@ -215,7 +215,7 @@ function BusinessProfile() {
               <SectionHeading
                 eyebrow="Find us"
                 title="Location"
-                subtitle={`${business.locationData?.busStop ? `${business.locationData.busStop}, ` : ''}${business.locationData?.area ? `${business.locationData.area}, ` : ''}${business.locationData?.town || business.location}, Oyo State`}
+                subtitle={`${business.locationData?.busStop ? `${business.locationData.busStop}, ` : ''}${business.locationData?.area ? `${business.locationData.area}, ` : ''}${business.locationData?.town || business.location}, ${business.state || "Nigeria"}`}
               />
               <BusinessLocationMap
                 latitude={business.latitude}
@@ -413,7 +413,7 @@ function BusinessProfile() {
           <section className="section">
             <SectionHeading
               eyebrow="You might also like"
-              title={`More ${business.category} in Oyo State`}
+              title={`More ${business.category} in Nigeria`}
             />
             <BusinessGrid businesses={similar} />
           </section>
@@ -460,3 +460,4 @@ function ReviewCard({ review }: { review: Review }) {
 }
 
 export default BusinessProfile
+

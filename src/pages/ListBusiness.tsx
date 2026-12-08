@@ -40,7 +40,7 @@ const initialForm = {
   busStop: '',
   address: '',
   city: '',
-  state: 'Oyo',
+  state: '',
   latitude: 0,
   longitude: 0,
   placeId: '',
@@ -345,7 +345,7 @@ export function ListBusiness() {
         <SectionHeading
           eyebrow="Grow your reach"
           title="List Your Business"
-          subtitle="Join hundreds of businesses across Oyo State getting discovered every day. Sign up for free and create your listing in minutes."
+          subtitle="Join hundreds of businesses across Nigeria getting discovered every day. Sign up for free and create your listing in minutes."
           align="left"
         />
       </div>
@@ -879,7 +879,7 @@ export function ListBusiness() {
                 <h3>Why List Your Business?</h3>
               </div>
               <ul className="form-tips-list">
-                <li><strong>Get discovered</strong> — Appear in local searches across all 33 LGAs in Oyo State</li>
+                <li><strong>Get discovered</strong> — Appear in local searches across all 33 LGAs in Nigeria</li>
                 <li><strong>Build trust</strong> — Verified listings show a trust badge to customers</li>
                 <li><strong>Free to start</strong> — No cost to create and submit your listing</li>
                 <li><strong>Manage enquiries</strong> — Receive and respond to customer messages in one place</li>

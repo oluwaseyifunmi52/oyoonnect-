@@ -7,12 +7,14 @@ interface SearchBarProps {
   initialQuery?: string
   initialLocation?: string
   size?: 'md' | 'lg'
+  placeholder?: string
 }
 
 export function SearchBar({
   initialQuery = '',
   initialLocation = '',
   size = 'lg',
+  placeholder = 'What service or business are you looking for?',
 }: SearchBarProps) {
   const navigate = useNavigate()
 
@@ -29,7 +31,7 @@ export function SearchBar({
     }
 
     if (location) {
-      params.set('location', location)
+      params.set('state', location)
     }
 
     const qs = params.toString()
@@ -103,7 +105,7 @@ export function SearchBar({
         <input
           type="search"
           style={inputStyles}
-          placeholder="What service or business are you looking for?"
+          placeholder={placeholder}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           aria-label="Search for a service or business"
@@ -117,7 +119,7 @@ export function SearchBar({
           id="search-location"
           value={location}
           onChange={setLocation}
-          placeholder="All Oyo State"
+          placeholder="All Nigeria"
           ariaLabel="Choose a location"
         />
       </label>

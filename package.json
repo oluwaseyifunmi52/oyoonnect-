@@ -1,5 +1,5 @@
 {
-  "name": "oyoconnect",
+  "name": "damyra",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "check:colors": "node scripts/check-colors.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },

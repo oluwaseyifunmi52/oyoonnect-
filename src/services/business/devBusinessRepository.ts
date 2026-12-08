@@ -1,7 +1,9 @@
 import type { Business, BusinessFilters } from '@/types/business'
 import { devAuthRepository } from '../auth/devAuthRepository'
+import { migrateStorageKeys } from '../../utils/storageMigration'
 
-export const DEV_BUSINESSES_STORAGE_KEY = 'oyoconnect_businesses'
+export const DEV_BUSINESSES_STORAGE_KEY = 'damyra_businesses'
+if (typeof window !== 'undefined') migrateStorageKeys([{ oldKey: 'oyoconnect_businesses', newKey: DEV_BUSINESSES_STORAGE_KEY }], [localStorage])
 
 function getStoredBusinesses(): Business[] {
   try {

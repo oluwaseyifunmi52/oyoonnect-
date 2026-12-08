@@ -18,7 +18,7 @@ export function AuthRequiredModal({ isOpen, onClose, actionLabel, hint }: AuthRe
           <Lock size={32} />
         </div>
         <p className="auth-required__text">
-          You need an OyoConnect account to {actionLabel}.
+          You need an DAMYRA account to {actionLabel}.
         </p>
         {hint && <p className="auth-required__hint">{hint}</p>}
         <div className="auth-required__actions">

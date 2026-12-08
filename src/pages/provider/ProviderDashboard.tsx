@@ -30,12 +30,12 @@ export default function ProviderDashboard() {
   return (
     <div className="provider-view provider-dashboard">
       <section className="provider-hero" aria-labelledby="provider-hero-title">
-        <img className="provider-hero__image" src="/images/oyo-hero.jpg" alt="Oyo State monument and landscape" />
+        <img className="provider-hero__image" src="/images/Nigeria.jpeg" alt="Nigeria landscape" />
         <div className="provider-hero__overlay" />
         <div className="provider-hero__content">
           <span className="provider-hero__eyebrow">PROFESSIONAL WORKSPACE</span>
           <h1 className="provider-hero__title" id="provider-hero-title">Welcome back, {displayName}</h1>
-          <p className="provider-hero__description">Grow your services and reach more customers across Oyo.</p>
+          <p className="provider-hero__description">Grow your services and reach more customers across Nigeria.</p>
         </div>
       </section>
 
@@ -94,3 +94,5 @@ export default function ProviderDashboard() {
     </div>
   )
 }
+
+

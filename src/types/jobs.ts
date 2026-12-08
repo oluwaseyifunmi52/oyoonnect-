@@ -240,7 +240,7 @@ export const APPLICATION_METHODS: { value: Job['applicationMethod']; label: stri
   { value: 'email', label: 'Email', description: 'Send application to email' },
   { value: 'phone', label: 'Phone', description: 'Call to apply' },
   { value: 'external', label: 'External Link', description: 'Redirect to company website' },
-  { value: 'platform', label: 'Apply Here', description: 'Apply through OyoConnect' },
+  { value: 'platform', label: 'Apply Here', description: 'Apply through DAMYRA' },
 ]
 
 export function getEmploymentTypeLabel(type: EmploymentType): string {

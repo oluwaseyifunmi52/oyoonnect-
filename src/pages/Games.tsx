@@ -52,7 +52,7 @@ function Games() {
         <div className="container">
           <ServiceUnavailable
             title="Game Products Unavailable"
-            description="Live game vouchers and credits will appear here once OyoConnect connects to a service provider."
+            description="Live game vouchers and credits will appear here once DAMYRA connects to a service provider."
             action={
               <p className="service-state__description" style={{ marginTop: '16px', fontSize: '13px', color: 'var(--subtle)' }}>
                 This is a frontend demo. Backend integration with a service provider is required for live service.

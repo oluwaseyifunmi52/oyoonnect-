@@ -262,7 +262,7 @@ export function SupportRequestDetailsPage() {
                   <ExternalLink size={24} aria-hidden="true" />
                   <h3>Never Share Sensitive Info</h3>
                   <p>
-                    OyoConnect will never ask for passwords, PINs, OTPs, or card security information.
+                    DAMYRA will never ask for passwords, PINs, OTPs, or card security information.
                   </p>
                 </Card>
               </div>

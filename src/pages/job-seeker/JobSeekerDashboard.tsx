@@ -253,16 +253,16 @@ export default function JobSeekerDashboard() {
   return (
     <div className="job-seeker-view">
       <section className="job-seeker-hero" aria-labelledby="job-seeker-hero-title">
-        <img src="/images/oyo-hero.jpg" alt="Oyo State landmark" className="job-seeker-hero__image" />
+        <img src="/images/Nigeria.jpeg" alt="Nigeria landscape" className="job-seeker-hero__image" />
         <div className="job-seeker-hero__overlay" />
         <div className="job-seeker-hero__content">
-          <span className="job-seeker-hero__eyebrow">OYO STATE, NIGERIA</span>
+          <span className="job-seeker-hero__eyebrow">Nigeria</span>
           <h1 id="job-seeker-hero-title">Welcome back, {firstName}</h1>
-          <p>Find your next opportunity and build your career in Oyo.</p>
+          <p>Find your next opportunity and build your career in Nigeria.</p>
           <form className="job-seeker-hero-search" role="search" onSubmit={handleSearch}>
             <label className="job-seeker-hero-search__query"><Search size={17} aria-hidden="true" /><input type="search" value={searchText} onChange={(event) => setSearchText(event.target.value)} placeholder="Job title, skill or company" aria-label="Search jobs by title, skill or company" /></label>
             <span className="job-seeker-hero-search__divider" aria-hidden="true" />
-            <label className="job-seeker-hero-search__location"><LocationSelector id="job-seeker-location" value={location} onChange={setLocation} placeholder="All Oyo State" ariaLabel="Choose a job location" /></label>
+            <label className="job-seeker-hero-search__location"><LocationSelector id="job-seeker-location" value={location} onChange={setLocation} placeholder="All Nigeria" ariaLabel="Choose a job location" /></label>
             <button type="submit">Search jobs <ArrowRight size={15} aria-hidden="true" /></button>
           </form>
         </div>
@@ -284,7 +284,7 @@ export default function JobSeekerDashboard() {
             </nav>
 
             {activeTab === 'overview' && <div className="job-seeker-tab-content">
-              <PanelHeading eyebrow="FOR YOU" title="Latest jobs in Oyo" to="/jobs" action="Browse all jobs" />
+              <PanelHeading eyebrow="FOR YOU" title="Latest jobs in Nigeria" to="/jobs" action="Browse all jobs" />
               {latestLoading ? <LoadingRows /> : latestError ? <div className="job-seeker-inline-error" role="alert">{latestError}</div> : recommendedJobs.length ? <div className="job-seeker-job-list">{recommendedJobs.map((job) => <JobCard key={job.id} job={job} saved={savedIds.has(job.id)} onToggleSave={handleToggleSave} />)}</div> : <EmptyState className="job-seeker-empty" icon={<BriefcaseBusiness size={25} />} title="No current openings" description="New active jobs will appear here as employers post them." action={<ButtonLink to="/jobs" variant="outline" size="sm">Browse all jobs</ButtonLink>} />}
 
               <div className="job-seeker-section-gap" />
@@ -359,3 +359,5 @@ export default function JobSeekerDashboard() {
     </div>
   )
 }
+
+

@@ -28,7 +28,7 @@ export function ListBusinessCTA() {
         </div>
         <h2 className="cta__title">List your business for free</h2>
         <p className="cta__description">
-          Get discovered by customers across Oyo State. Sign up for free and create your business listing in minutes.
+          Get discovered by customers across Nigeria. Sign up for free and create your business listing in minutes.
         </p>
         <ButtonLink to="/list-business" variant="primary" size="lg" onClick={handleClick}>
           {buttonText}

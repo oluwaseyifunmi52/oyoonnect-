@@ -16,7 +16,7 @@ export function ServiceUnavailable({ title, description, icon, action }: Service
       </div>
       <h3 className="service-state__title">{title || 'Service Currently Unavailable'}</h3>
       <p className="service-state__description">
-        {description || 'This service is not connected to a provider yet. Live products and pricing will appear once OyoConnect connects to a VTU service provider.'}
+        {description || 'This service is not connected to a provider yet. Live products and pricing will appear once DAMYRA connects to a VTU service provider.'}
       </p>
       {action && <div className="service-state__action">{action}</div>}
     </div>

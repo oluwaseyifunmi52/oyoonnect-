@@ -7,7 +7,7 @@ const steps = [
     step: 'Step 1',
     title: 'Search',
     description:
-      'Search by service or category and narrow results by location across Oyo State.',
+      'Search by service or category and narrow results by location across Nigeria.',
   },
   {
     icon: BadgeCheck,
@@ -31,7 +31,7 @@ export function HowItWorks() {
       <div className="container">
         <SectionHeading
           eyebrow="Simple by design"
-          title="How OyoConnect works"
+          title="How DAMYRA works"
           subtitle="Three easy steps from search to service."
         />
         <div className="steps">

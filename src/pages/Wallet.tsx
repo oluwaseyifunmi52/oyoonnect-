@@ -115,14 +115,14 @@ function WalletPage() {
         <section className="wallet-dashboard-panel wallet-dashboard-services">
           <Card>
             <CardHeader>
-              <div>OyoConnect services</div>
+              <div>DAMYRA services</div>
             </CardHeader>
             <CardBody>
               <p>Explore available services</p>
               <Link to="/services">
                 <Lightbulb size={17} />
                 <span><strong>Browse services</strong></span>
-                <small>See services available on OyoConnect</small>
+                <small>See services available on DAMYRA</small>
                 <ArrowRight size={15} />
               </Link>
             </CardBody>

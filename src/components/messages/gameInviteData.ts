@@ -14,8 +14,15 @@ export interface GameResultPayload {
   createdAt: string
 }
 
-export const GAME_INVITE_PREFIX = 'oyoconnect:game-invite:'
-export const GAME_RESULT_PREFIX = 'oyoconnect:game-result:'
+import { migrateStorageKeys } from '../../utils/storageMigration'
+
+export const GAME_INVITE_PREFIX = 'damyra:game-invite:'
+export const GAME_RESULT_PREFIX = 'damyra:game-result:'
+
+if (typeof window !== 'undefined') migrateStorageKeys([
+  { oldKey: 'oyoconnect:game-invite:', newKey: GAME_INVITE_PREFIX },
+  { oldKey: 'oyoconnect:game-result:', newKey: GAME_RESULT_PREFIX },
+])
 
 export const miniGames: { id: MiniGameId; name: string; description: string; players: string; category: string }[] = [
   { id: 'tic-tac-toe', name: 'Tic-Tac-Toe', description: 'A quick, turn-by-turn classic for two people sharing this device.', players: '2 · pass and play', category: 'Strategy' },

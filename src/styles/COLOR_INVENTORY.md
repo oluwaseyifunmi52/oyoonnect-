@@ -1,0 +1,187 @@
+# Source color inventory
+
+Lexical matches across `.css`, `.ts`, and `.tsx`. Color-like literals include hex, rgb/rgba, hsl/hsla, and named-color keywords. Some TS/TSX prose or data strings can be counted even when they are not CSS styles. The `check:colors` script is the enforcement scan.
+
+- Source files scanned: 451
+- Files with `var(--...)` references: 78
+- Custom-property references: 7807
+- Unique custom properties: 248
+- Files with color-like literals: 92
+- Color-like literal matches now: 3292
+- Baseline before this follow-up: 3,297 color-like matches; 7,661 custom-property references (247 unique).
+
+## `var(--...)` references by file
+
+- `src/components/help/ReportButton.tsx` ? 1: `--color-border`
+- `src/components/help/SupportAmountSelector.tsx` ? 2: `--color-border`
+- `src/components/home/FeaturedBusinesses.tsx` ? 1: `--brand`
+- `src/components/home/Sidebar.tsx` ? 2: `--color-brand-subtle`, `--radius`
+- `src/components/layout/MobileBottomNav.css` ? 39: `--bg`, `--border`, `--danger`, `--focus`, `--font-heading`, `--overlay`, `--primary`, `--primary-text`, `--selected-bg`, `--selected-text`, `--shadow`, `--surface`, `--text`, `--text-muted`
+- `src/components/layout/PlatformSidebar.css` ? 41: `--focus`, `--indigo`, `--ink`, `--line`, `--muted`, `--overlay`, `--platform-sidebar-width`, `--primary`, `--selected-bg`, `--selected-text`, `--shadow`, `--surface`, `--surface-secondary`
+- `src/components/layout/Sidebar.tsx` ? 1: `--radius`
+- `src/components/profile/Avatar.css` ? 7: `--brand`, `--brand-dark`, `--muted`, `--on-primary`, `--radius-full`, `--surface-2`
+- `src/components/profile/PersonalInfoSection.css` ? 49: `--error`, `--error-line`, `--error-soft`, `--fs-sm`, `--fs-xs`, `--fw-medium`, `--fw-normal`, `--fw-semibold`, `--ink`, `--line`, `--muted`, `--radius-sm`, `--space-1`, `--space-2`, `--space-3`, `--space-4`, `--subtle`, `--success`, `--success-line`, `--success-soft`, `--surface`, `--warning`, `--warning-line`, `--warning-soft`
+- `src/components/profile/PhotoSection.css` ? 21: `--border`, `--brand`, `--brand-dark`, `--brand-line`, `--brand-soft`, `--fs-sm`, `--fs-xs`, `--fw-semibold`, `--muted`, `--on-primary`, `--radius-sm`, `--space-1`, `--space-2`, `--space-3`, `--space-4`, `--transition-fast`
+- `src/components/profile/ProfileCard.css` ? 20: `--border`, `--card`, `--fs-sm`, `--fs-xs`, `--fw-semibold`, `--ink`, `--muted`, `--radius-md`, `--shadow-xs`, `--space-1`, `--space-3`, `--space-4`, `--space-5`, `--space-6`
+- `src/components/profile/SessionSection.css` ? 12: `--error`, `--error-soft`, `--fs-sm`, `--fs-xs`, `--fw-semibold`, `--ink`, `--muted`, `--space-1`, `--space-4`
+- `src/components/PublicLayout.css` ? 18: `--bg`, `--border`, `--focus`, `--platform-sidebar-width`, `--selected-bg`, `--selected-text`, `--surface`, `--text`, `--text-muted`
+- `src/components/ui/Avatar/Avatar.module.css` ? 15: `--color-bg`, `--color-brand`, `--color-brand-subtle`, `--color-error`, `--color-success`, `--color-text-subtle`, `--color-warning`, `--radius-full`, `--text-base`, `--text-lg`, `--text-sm`, `--text-xl`, `--text-xs`, `--weight-semibold`
+- `src/components/ui/BackButton.css` ? 32: `--brand`, `--brand-dark`, `--brand-line`, `--brand-soft`, `--card`, `--fw-medium`, `--ink`, `--line`, `--line-strong`, `--muted`, `--space-2`, `--space-3`, `--space-4`, `--text-base`, `--text-sm`, `--transition-fast`
+- `src/components/ui/Badge/Badge.css` ? 34: `--color-border`, `--color-brand`, `--color-brand-border`, `--color-brand-subtle`, `--color-error`, `--color-error-subtle`, `--color-info`, `--color-info-subtle`, `--color-success`, `--color-success-subtle`, `--color-surface`, `--color-text-muted`, `--color-warning`, `--color-warning-subtle`, `--radius-full`, `--space-1`, `--space-2`, `--space-3`, `--text-sm`, `--text-xs`, `--weight-semibold`
+- `src/components/ui/Badge.css` ? 41: `--brand-dark`, `--brand-line`, `--brand-soft`, `--color-info`, `--color-info-subtle`, `--error`, `--error-line`, `--error-soft`, `--fw-semibold`, `--line`, `--muted`, `--radius-full`, `--space-1`, `--space-2`, `--space-3`, `--success`, `--success-line`, `--success-soft`, `--surface-2`, `--text-sm`, `--text-xs`, `--warning`, `--warning-line`, `--warning-soft`
+- `src/components/ui/Breadcrumb/Breadcrumb.css` ? 12: `--color-brand`, `--color-text`, `--color-text-muted`, `--color-text-subtle`, `--space-1`, `--space-2`, `--text-sm`, `--transition-fast`, `--weight-medium`
+- `src/components/ui/Breadcrumb.css` ? 8: `--color-brand`, `--color-text-muted`, `--color-text-primary`, `--color-text-secondary`, `--font-size-sm`, `--space-1`, `--space-2`, `--space-4`
+- `src/components/ui/Button/Button.css` ? 32: `--color-border-strong`, `--color-brand`, `--color-brand-border`, `--color-brand-hover`, `--color-brand-subtle`, `--color-error`, `--color-success`, `--font-family`, `--radius-sm`, `--space-2`, `--space-3`, `--space-5`, `--space-6`, `--text-base`, `--text-lg`, `--text-sm`, `--transition-fast`, `--weight-semibold`
+- `src/components/ui/Button.css` ? 53: `--brand`, `--brand-dark`, `--brand-line`, `--brand-soft`, `--card`, `--error`, `--fw-semibold`, `--ink`, `--line`, `--line-strong`, `--on-primary`, `--radius-md`, `--space-2`, `--space-3`, `--space-4`, `--space-5`, `--space-6`, `--text-base`, `--text-lg`, `--text-sm`, `--transition-fast`, `--warning`, `--whatsapp`, `--whatsapp-dark`
+- `src/components/ui/Card/Card.css` ? 22: `--color-bg`, `--color-border`, `--color-border-strong`, `--color-brand-border`, `--radius-md`, `--shadow-md`, `--space-2`, `--space-3`, `--space-4`, `--space-6`, `--transition-fast`
+- `src/components/ui/Card.css` ? 35: `--brand-line`, `--card`, `--line`, `--radius-2xl`, `--radius-lg`, `--shadow-lg`, `--shadow-md`, `--shadow-sm`, `--shadow-xs`, `--space-2`, `--space-3`, `--space-4`, `--space-5`, `--surface`, `--transition-normal`
+- `src/components/ui/Checkbox/Checkbox.css` ? 17: `--color-bg`, `--color-border-strong`, `--color-brand`, `--color-error`, `--color-text`, `--leading-normal`, `--radius-sm`, `--space-2`, `--text-sm`, `--transition-fast`
+- `src/components/ui/Divider/Divider.css` ? 9: `--color-border`, `--color-text-muted`, `--space-4`, `--text-xs`, `--weight-medium`
+- `src/components/ui/EmptyState/EmptyState.css` ? 25: `--color-brand`, `--color-brand-subtle`, `--color-error`, `--color-error-subtle`, `--color-success`, `--color-success-subtle`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-text-subtle`, `--color-warning`, `--color-warning-subtle`, `--leading-relaxed`, `--radius-md`, `--space-12`, `--space-2`, `--space-3`, `--space-4`, `--space-6`, `--space-8`, `--text-base`, `--text-h3`, `--text-h4`, `--weight-bold`
+- `src/components/ui/Field/Field.css` ? 45: `--color-bg`, `--color-border-strong`, `--color-brand`, `--color-brand-subtle`, `--color-error`, `--color-error-subtle`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-text-subtle`, `--leading-normal`, `--leading-relaxed`, `--radius-sm`, `--space-1`, `--space-2`, `--space-3`, `--space-4`, `--space-5`, `--text-base`, `--text-lg`, `--text-sm`, `--text-xs`, `--transition-fast`, `--weight-medium`
+- `src/components/ui/FilterChip.css` ? 39: `--brand`, `--brand-dark`, `--brand-soft`, `--ink`, `--line`, `--muted`, `--on-primary`, `--radius-full`, `--space-1`, `--space-2`, `--space-3`, `--surface`, `--text-sm`, `--text-xs`, `--transition-fast`, `--weight-bold`, `--weight-medium`
+- `src/components/ui/Hero.css` ? 36: `--auth-green`, `--brand-soft`, `--focus`, `--radius-md`, `--radius-xl`, `--space-10`, `--space-12`, `--space-2`, `--space-3`, `--space-4`, `--space-5`, `--space-6`, `--space-8`, `--surface`, `--text-base`, `--text-sm`, `--text-xs`, `--transition-fast`, `--weight-bold`, `--weight-medium`, `--weight-semibold`
+- `src/components/ui/Input.css` ? 88: `--brand`, `--card`, `--error`, `--fw-medium`, `--fw-semibold`, `--ink`, `--lh-normal`, `--line`, `--line-strong`, `--muted`, `--radius-full`, `--radius-md`, `--space-1`, `--space-2`, `--space-3`, `--space-4`, `--subtle`, `--success`, `--surface`, `--surface-2`, `--text-base`, `--text-sm`, `--text-xs`, `--transition-fast`, `--warning`
+- `src/components/ui/Modal/Modal.css` ? 29: `--color-bg`, `--color-border`, `--color-error`, `--color-error-subtle`, `--color-surface`, `--color-text`, `--color-text-muted`, `--radius-lg`, `--radius-sm`, `--shadow-lg`, `--space-3`, `--space-4`, `--space-5`, `--space-8`, `--text-h3`, `--transition-fast`, `--transition-normal`, `--weight-bold`, `--z-modal`, `--z-modal-backdrop`
+- `src/components/ui/Modal.css` ? 45: `--brand`, `--card`, `--fw-bold`, `--ink`, `--line`, `--line-strong`, `--muted`, `--radius-2xl`, `--radius-md`, `--shadow-2xl`, `--space-1`, `--space-2`, `--space-3`, `--space-4`, `--space-5`, `--subtle`, `--surface`, `--text-h3`, `--text-sm`, `--transition-fast`, `--transition-normal`, `--z-modal-backdrop`
+- `src/components/ui/Progress/Progress.css` ? 23: `--color-brand`, `--color-error`, `--color-info`, `--color-success`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-warning`, `--progress`, `--radius-full`, `--space-1`, `--space-3`, `--text-lg`, `--text-xs`, `--transition-normal`, `--weight-bold`, `--weight-medium`
+- `src/components/ui/RadioGroup/RadioGroup.css` ? 30: `--color-bg`, `--color-border`, `--color-border-strong`, `--color-brand`, `--color-brand-border`, `--color-brand-subtle`, `--color-text`, `--leading-normal`, `--radius-full`, `--radius-md`, `--space-2`, `--space-4`, `--text-sm`, `--transition-fast`, `--weight-medium`
+- `src/components/ui/RadioGroup/RadioGroup.tsx` ? 5: `--color-error`, `--color-text`, `--color-text-muted`, `--space-1`, `--text-sm`
+- `src/components/ui/SearchInput/SearchInput.css` ? 26: `--color-bg`, `--color-border-strong`, `--color-brand`, `--color-brand-subtle`, `--color-surface`, `--color-text`, `--color-text-subtle`, `--radius-md`, `--radius-sm`, `--space-3`, `--space-4`, `--text-base`, `--text-lg`, `--text-sm`, `--transition-fast`
+- `src/components/ui/SearchInput.css` ? 40: `--brand`, `--card`, `--ink`, `--lh-normal`, `--line`, `--line-strong`, `--radius-full`, `--radius-md`, `--space-3`, `--space-4`, `--subtle`, `--surface-2`, `--text-base`, `--transition-fast`
+- `src/components/ui/Skeleton/Skeleton.css` ? 25: `--color-bg`, `--color-border`, `--color-surface`, `--radius-full`, `--radius-md`, `--radius-sm`, `--space-1`, `--space-2`, `--space-3`, `--space-4`
+- `src/components/ui/Skeleton.css` ? 16: `--radius-full`, `--radius-lg`, `--radius-md`, `--radius-sm`, `--space-3`, `--surface-2`
+- `src/components/ui/Spinner/Spinner.css` ? 7: `--color-border`, `--color-brand`, `--color-error`, `--color-success`, `--color-warning`, `--radius-full`
+- `src/components/ui/Switch/Switch.css` ? 12: `--color-border-strong`, `--color-brand`, `--color-text`, `--leading-normal`, `--radius-full`, `--shadow-sm`, `--space-3`, `--text-sm`, `--transition-fast`
+- `src/components/ui/Toast/Toast.css` ? 41: `--color-bg`, `--color-border`, `--color-error`, `--color-error-subtle`, `--color-info`, `--color-info-subtle`, `--color-success`, `--color-success-subtle`, `--color-surface`, `--color-text`, `--color-text-muted`, `--color-text-subtle`, `--color-warning`, `--color-warning-subtle`, `--leading-normal`, `--radius-full`, `--radius-md`, `--radius-sm`, `--shadow-lg`, `--space-1`, `--space-2`, `--space-3`, `--space-4`, `--space-6`, `--text-sm`, `--transition-fast`, `--transition-normal`, `--weight-semibold`, `--z-toast`
+- `src/context/ToastContext.tsx` ? 5: `--error`, `--ink`, `--shadow-lg`, `--success`, `--warning`
+- `src/design-system/globals.css` ? 78: `--color-bg`, `--color-border-strong`, `--color-brand`, `--color-brand-hover`, `--color-error`, `--color-success`, `--color-text`, `--color-text-muted`, `--color-text-subtle`, `--color-warning`, `--container-2xl`, `--container-lg`, `--container-md`, `--container-sm`, `--container-xl`, `--font-family`, `--header-height`, `--leading-normal`, `--leading-relaxed`, `--leading-tight`, `--radius-full`, `--radius-lg`, `--radius-md`, `--radius-sm`, `--shadow-lg`, `--shadow-md`, `--shadow-sm`, `--space-1`, `--space-2`, `--space-3`, `--space-4`, `--space-6`, `--space-8`, `--text-base`, `--text-h1`, `--text-h2`, `--text-h3`, `--text-h4`, `--text-lg`, `--text-sm`, `--transition-fast`, `--transition-normal`, `--weight-bold`, `--weight-medium`, `--weight-semibold`, `--z-tooltip`
+- `src/design-system/tokens.css` ? 5: `--color-brand`, `--color-brand-border`, `--color-brand-hover`
+- `src/index.css` ? 4908: `--bg`, `--border`, `--border-strong`, `--brand`, `--brand-dark`, `--brand-deeper`, `--brand-line`, `--brand-rgb`, `--brand-soft`, `--card`, `--container-2xl`, `--container-xl`, `--error`, `--error-line`, `--error-soft`, `--font`, `--font-mono`, `--fs-2xl`, `--fs-3xl`, `--fs-4xl`, `--fs-base`, `--fs-lg`, `--fs-sm`, `--fs-xl`, `--fs-xs`, `--fw-bold`, `--fw-extrabold`, `--fw-medium`, `--fw-normal`, `--fw-semibold`, `--header-h`, `--info`, `--ink`, `--lh-normal`, `--lh-relaxed`, `--lh-tight`, `--line`, `--line-strong`, `--muted`, `--on-primary`, `--radius`, `--radius-2xl`, `--radius-full`, `--radius-lg`, `--radius-md`, `--radius-sm`, `--radius-xl`, `--service-color`, `--shadow-2xl`, `--shadow-lg`, `--shadow-md`, `--shadow-sm`, `--shadow-xl`, `--shadow-xs`, `--space-1`, `--space-10`, `--space-12`, `--space-14`, `--space-16`, `--space-2`, `--space-20`, `--space-3`, `--space-4`, `--space-5`, `--space-6`, `--space-7`, `--space-8`, `--subtle`, `--success`, `--success-line`, `--success-soft`, `--surface`, `--surface-2`, `--surface-hover`, `--text`, `--text-base`, `--text-display`, `--text-h1`, `--text-h2`, `--text-h3`, `--text-h4`, `--text-lg`, `--text-muted`, `--text-primary`, `--text-secondary`, `--text-sm`, `--text-xs`, `--token`, `--transition-fast`, `--transition-normal`, `--transition-slow`, `--warning`, `--warning-line`, `--warning-soft`, `--whatsapp`, `--whatsapp-dark`, `--z-drawer`, `--z-dropdown`, `--z-modal`, `--z-sticky`, `--z-tooltip`
+- `src/pages/Airtime.tsx` ? 1: `--subtle`
+- `src/pages/businesses/BusinessesPage.css` ? 169: `--bg`, `--brand`, `--brand-soft`, `--card`, `--ink`, `--line`, `--muted`, `--on-primary`, `--radius-full`, `--radius-lg`, `--radius-md`, `--radius-sm`, `--radius-xl`, `--shadow-xs`, `--space-1`, `--space-10`, `--space-12`, `--space-14`, `--space-2`, `--space-3`, `--space-4`, `--space-5`, `--space-6`, `--space-7`, `--space-8`, `--surface`
+- `src/pages/Data.tsx` ? 1: `--subtle`
+- `src/pages/DigitalProducts.tsx` ? 1: `--subtle`
+- `src/pages/Education.tsx` ? 1: `--subtle`
+- `src/pages/Electricity.tsx` ? 1: `--subtle`
+- `src/pages/FormPages.css` ? 93: `--error`, `--form-green`, `--form-ink`, `--form-line`, `--form-muted`, `--success`, `--warning`
+- `src/pages/Games.tsx` ? 1: `--subtle`
+- `src/pages/help/HelpLandingPage.tsx` ? 2: `--color-border`, `--color-page`
+- `src/pages/help/HelpRequestsPage.css` ? 31: `--brand`, `--brand-dark`, `--card`, `--error`, `--error-line`, `--ink`, `--line`, `--line-strong`, `--muted`, `--shadow-xs`, `--surface`
+- `src/pages/HomeBrowsePages.css` ? 1: `--font`
+- `src/pages/HomeDashboard.css` ? 412: `--accent`, `--accent-text`, `--banner`, `--bg`, `--border`, `--brand`, `--danger`, `--danger-bg`, `--dashed`, `--error`, `--focus`, `--font`, `--font-heading`, `--hero`, `--hero-muted`, `--hero-rgb`, `--hero-text`, `--home-sidebar-width`, `--ink`, `--line`, `--link`, `--muted`, `--overlay`, `--primary`, `--primary-text`, `--profile-border`, `--profile-card-bg`, `--selected-bg`, `--selected-text`, `--shadow`, `--sidebar-border`, `--sidebar-control-bg`, `--sidebar-control-border`, `--sidebar-hover`, `--surface`, `--surface-secondary`, `--text`, `--text-muted`, `--tile-green-bg`, `--tile-green-fg`, `--tile-orange-bg`, `--tile-orange-fg`, `--tile-purple-bg`, `--tile-purple-fg`, `--tile-red-bg`, `--tile-red-fg`, `--tile-teal-bg`, `--tile-teal-fg`, `--tint-blue`, `--tint-green`, `--tint-peach`, `--warning-bg`, `--warning-text`
+- `src/pages/HomeSearchResults.css` ? 1: `--font`
+- `src/pages/job-seeker/JobSeekerDashboard.css` ? 71: `--accent`, `--accent-soft`, `--active-nav-bg`, `--border-line`, `--card`, `--main-text`, `--muted`, `--sidebar`
+- `src/pages/Login.css` ? 133: `--auth-bg`, `--auth-green`, `--auth-green-dark`, `--auth-green-focus`, `--auth-green-line`, `--auth-green-soft`, `--error`, `--error-line`, `--error-soft`, `--ink`, `--line`, `--line-strong`, `--muted`, `--on-primary`, `--radius-lg`, `--radius-md`, `--radius-sm`, `--radius-xl`, `--shadow-sm`, `--subtle`, `--success`, `--success-soft`, `--surface`, `--surface-secondary`, `--warning`
+- `src/pages/mobile/MobileNotifications.tsx` ? 81: `--fw-bold`, `--fw-medium`, `--fw-semibold`, `--ink`, `--lh-normal`, `--line`, `--radius-full`, `--radius-md`, `--space-1`, `--space-2`, `--space-3`, `--space-4`, `--space-6`, `--space-8`, `--subtle`, `--success`, `--text-base`, `--text-h2`, `--text-sm`, `--text-xs`, `--z-dropdown`
+- `src/pages/Notifications.css` ? 17: `--error`, `--error-soft`, `--notifications-green`, `--notifications-ink`, `--notifications-line`, `--notifications-muted`
+- `src/pages/ProfileSettings.css` ? 32: `--container-xl`, `--error`, `--error-line`, `--error-soft`, `--fs-base`, `--fs-sm`, `--ink`, `--line`, `--muted`, `--radius-md`, `--radius-sm`, `--shadow-xs`, `--space-1`, `--space-10`, `--space-3`, `--space-4`, `--space-5`, `--space-6`, `--space-8`, `--success`, `--success-line`, `--success-soft`, `--surface`
+- `src/pages/RechargePin.tsx` ? 1: `--subtle`
+- `src/pages/services/ServicesHome.css` ? 77: `--services-card`, `--services-green`, `--services-green-deep`, `--services-green-soft`, `--services-ink`, `--services-line`, `--services-muted`, `--services-page`
+- `src/pages/services/ServicesProfile.css` ? 6: `--border`, `--card`, `--container-xl`, `--ink`, `--muted`, `--shadow-xs`
+- `src/pages/services/ServicesWallet.css` ? 31: `--wallet-card`, `--wallet-green`, `--wallet-ink`, `--wallet-line`, `--wallet-muted`, `--wallet-page`
+- `src/pages/Signup.css` ? 6: `--auth-bg`, `--line`, `--muted`, `--surface`
+- `src/pages/SocialMedia.tsx` ? 1: `--subtle`
+- `src/pages/TV.tsx` ? 1: `--subtle`
+- `src/pages/VTUPurchase.css` ? 66: `--services-card`, `--services-green`, `--services-green-deep`, `--services-green-soft`, `--services-ink`, `--services-line`, `--services-muted`
+- `src/pages/watch/watch.css` ? 74: `--watch-bg`, `--watch-green`, `--watch-green-bright`, `--watch-line`, `--watch-muted`, `--watch-surface`, `--watch-surface-raised`, `--watch-text`
+- `src/styles/dashboard-home.css` ? 214: `--accent`, `--accent-text`, `--bg`, `--dashboard-card`, `--dashboard-green`, `--dashboard-green-deep`, `--dashboard-ink`, `--dashboard-line`, `--dashboard-muted`, `--dashboard-page`, `--dashboard-radius`, `--dashed`, `--focus`, `--font`, `--hero`, `--hero-muted`, `--hero-rgb`, `--hero-text`, `--line`, `--link`, `--muted`, `--primary`, `--primary-text`, `--profile-border`, `--profile-card-bg`, `--selected-bg`, `--selected-text`, `--surface`, `--surface-secondary`, `--text`, `--tile-green-bg`, `--tile-green-fg`, `--tile-orange-bg`, `--tile-orange-fg`, `--tile-purple-bg`, `--tile-purple-fg`, `--tile-red-bg`, `--tile-red-fg`, `--tile-teal-bg`, `--tile-teal-fg`
+- `src/styles/job-seeker-dashboard.css` ? 31: `--font`, `--js-deep`, `--js-green`, `--js-ink`, `--js-line`, `--js-muted`, `--js-soft`
+- `src/styles/notifications-page.css` ? 19: `--notifications-green`, `--notifications-ink`, `--notifications-line`, `--notifications-muted`
+- `src/styles/provider-workspace.css` ? 24: `--provider-deep`, `--provider-green`, `--provider-ink`, `--provider-line`, `--provider-muted`
+- `src/styles/theme.css` ? 155: `--accent`, `--bg`, `--danger`, `--danger-bg`, `--dashed`, `--focus`, `--header-h`, `--hero`, `--indigo`, `--indigo-deep`, `--indigo-soft`, `--info`, `--info-soft`, `--ink`, `--laterite`, `--line`, `--muted`, `--primary`, `--primary-text`, `--profile-border`, `--selected-bg`, `--selected-text`, `--success`, `--success-soft`, `--surface`, `--surface-secondary`, `--text`, `--token-name`, `--warning-bg`, `--warning-text`
+
+## Color-like literals by file
+
+- `src/components/bills/DataPlanCard.tsx` ? 4
+- `src/components/bills/DigitalProductsGrid.tsx` ? 2
+- `src/components/bills/GamesGrid.tsx` ? 7
+- `src/components/community/CommunityReportCard.tsx` ? 2
+- `src/components/community/CommunityReportDetails.tsx` ? 2
+- `src/components/Hero.css` ? 19
+- `src/components/HeroInline.tsx` ? 16
+- `src/components/home/Hero.tsx` ? 5
+- `src/components/home/ServicesDashboard.tsx` ? 13
+- `src/components/layout/DashboardSidebar.tsx` ? 16
+- `src/components/layout/PlatformSidebar.css` ? 4
+- `src/components/layout/Sidebar.tsx` ? 10
+- `src/components/maps/BusinessLocationMap.tsx` ? 1
+- `src/components/maps/GoogleLocationPicker.tsx` ? 4
+- `src/components/messages/GamesPanel.css` ? 144
+- `src/components/profile/PhotoSection.css` ? 3
+- `src/components/profile/ProfileCard.css` ? 1
+- `src/components/profile/SessionSection.css` ? 1
+- `src/components/PublicLayout.css` ? 1
+- `src/components/search/SearchBar.tsx` ? 10
+- `src/components/ui/BackButton.css` ? 4
+- `src/components/ui/Badge/Badge.css` ? 2
+- `src/components/ui/Badge.css` ? 4
+- `src/components/ui/Breadcrumb/Breadcrumb.css` ? 1
+- `src/components/ui/Breadcrumb.css` ? 4
+- `src/components/ui/Button/Button.css` ? 16
+- `src/components/ui/Button.css` ? 21
+- `src/components/ui/Checkbox/Checkbox.css` ? 2
+- `src/components/ui/Field/Field.css` ? 2
+- `src/components/ui/FilterChip.css` ? 4
+- `src/components/ui/Hero.css` ? 15
+- `src/components/ui/Input.css` ? 4
+- `src/components/ui/Modal/Modal.css` ? 1
+- `src/components/ui/Modal.css` ? 2
+- `src/components/ui/Progress/Progress.css` ? 4
+- `src/components/ui/SearchInput/SearchInput.css` ? 2
+- `src/components/ui/SearchInput.css` ? 3
+- `src/components/ui/Spinner/Spinner.css` ? 3
+- `src/components/ui/Spinner/Spinner.tsx` ? 1
+- `src/components/ui/Switch/Switch.css` ? 1
+- `src/components/ui/Toast/Toast.css` ? 1
+- `src/context/ToastContext.tsx` ? 3
+- `src/data/communityCategories.ts` ? 10
+- `src/data/digitalProducts.ts` ? 1
+- `src/data/electricityProviders.ts` ? 1
+- `src/data/networks.ts` ? 4
+- `src/data/socialMediaServices.ts` ? 6
+- `src/data/tvProviders.ts` ? 3
+- `src/design-system/globals.css` ? 6
+- `src/design-system/tokens.css` ? 44
+- `src/index.css` ? 326
+- `src/pages/About.tsx` ? 1
+- `src/pages/admin/AdminDashboard.tsx` ? 10
+- `src/pages/businesses/BusinessesPage.css` ? 51
+- `src/pages/BusinessPortal.css` ? 11
+- `src/pages/community/CommunityHome.css` ? 121
+- `src/pages/DashboardPage.tsx` ? 5
+- `src/pages/FormPages.css` ? 103
+- `src/pages/help/HelpLandingPage.tsx` ? 1
+- `src/pages/help/HelpRequestsPage.css` ? 37
+- `src/pages/help/HelpRequestsPage.tsx` ? 1
+- `src/pages/Home.tsx` ? 14
+- `src/pages/HomeBrowsePages.css` ? 75
+- `src/pages/HomeDashboard.css` ? 59
+- `src/pages/HomeSearchResults.css` ? 56
+- `src/pages/job-seeker/JobSeekerDashboard.css` ? 45
+- `src/pages/jobs/JobsListing.css` ? 120
+- `src/pages/jobs/JobsListing.tsx` ? 5
+- `src/pages/jobs/PostJob.tsx` ? 1
+- `src/pages/Login.css` ? 81
+- `src/pages/messages/MessagesWorkspace.css` ? 157
+- `src/pages/mobile/MobileNotifications.tsx` ? 8
+- `src/pages/Notifications.css` ? 85
+- `src/pages/Notifications.tsx` ? 1
+- `src/pages/services/ServicesHome.css` ? 132
+- `src/pages/services/ServicesProfile.css` ? 17
+- `src/pages/services/ServicesWallet.css` ? 76
+- `src/pages/ServicesDashboard.tsx` ? 16
+- `src/pages/Signup.css` ? 12
+- `src/pages/VTUPurchase.css` ? 96
+- `src/pages/Wallet.css` ? 87
+- `src/pages/watch/watch.css` ? 176
+- `src/pages/watch/WatchExperience.tsx` ? 5
+- `src/styles/dashboard-home.css` ? 219
+- `src/styles/job-seeker-dashboard.css` ? 157
+- `src/styles/notifications-page.css` ? 137
+- `src/styles/provider-workspace.css` ? 88
+- `src/styles/theme.css` ? 182
+- `src/types/community.ts` ? 26
+- `src/types/community_temp.ts` ? 26
+- `src/types/help.ts` ? 7
+- `src/utils/placeholder.ts` ? 19

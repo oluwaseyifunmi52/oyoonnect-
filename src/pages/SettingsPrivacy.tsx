@@ -125,7 +125,7 @@ export function SettingsPrivacy() {
           key: 'dataCollection' as PrivacyKey,
           type: 'toggle' as const,
           title: 'Analytics & data collection',
-          description: 'Allow OyoConnect to collect usage data to improve the platform.',
+          description: 'Allow DAMYRA to collect usage data to improve the platform.',
           icon: <Database size={20} />,
         },
       ]

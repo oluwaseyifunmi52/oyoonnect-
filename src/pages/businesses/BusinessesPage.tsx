@@ -14,6 +14,7 @@ import { SearchInput } from '../../components/ui/SearchInput'
 import { SkeletonCard } from '../../components/ui/Skeleton'
 import { FormField } from '../../components/ui/FormField'
 import { Rating } from '../../components/ui/Rating'
+import { getSavedState } from '../../utils/savedState'
 import './BusinessesPage.css'
 
 const filtersFromParams = (params: URLSearchParams) => ({
@@ -52,12 +53,14 @@ export default function BusinessesPage() {
           businessService.fetchLocations().catch(() => []),
         ])
         if (!mounted) return
-        const sorted = businessService.sort(items, params.get('sort') || 'newest')
+        const selectedState = getSavedState()
+        const inState = (business: Business) => selectedState === 'All Nigeria' || business.state.toLowerCase() === selectedState.toLowerCase() || (selectedState === 'FCT (Abuja)' && business.state.toLowerCase() === 'federal capital territory')
+        const sorted = businessService.sort(items, params.get('sort') || 'newest').filter(inState)
         const selectedLga = params.get('location')?.toLowerCase()
         setBusinesses(selectedLga
           ? sorted.filter((business) => [business.locationData?.lga, business.location, business.state].some((location) => location?.toLowerCase() === selectedLga))
           : sorted)
-        setDirectory(allItems)
+        setDirectory(allItems.filter(inState))
         setCategories(categoryItems)
         setLocations(locationItems)
       } catch (cause) {
@@ -124,9 +127,9 @@ export default function BusinessesPage() {
       <div className="biz-dir__frame">
         <section className="biz-dir-hero" aria-label="Business search">
           <div className="biz-dir-hero__copy">
-            <span className="biz-dir-kicker">LOCAL DIRECTORY · OYO STATE</span>
-            <h1>Find trusted businesses in Oyo</h1>
-            <p>Discover local services and businesses, with details from their OyoConnect listings.</p>
+            <span className="biz-dir-kicker">LOCAL DIRECTORY · NIGERIA</span>
+            <h1>Find trusted businesses across Nigeria</h1>
+            <p>Discover local services and businesses, with details from their DAMYRA listings.</p>
             <form className="biz-dir-search" onSubmit={submitSearch}>
               <SearchInput
                 value={queryInput}
@@ -147,7 +150,7 @@ export default function BusinessesPage() {
                   aria-label="Choose location"
                   className="biz-dir-search__select"
                 >
-                  <option value="">All Oyo State</option>
+                  <option value="">All Nigeria</option>
                   {locationOptions.map((option) => (
                     <option key={option.value} value={option.value}>{option.label}</option>
                   ))}
@@ -262,7 +265,7 @@ export default function BusinessesPage() {
 
             <div className="biz-dir-count">
               <strong>{businesses.length} businesses</strong>
-              <span>listed in Oyo State</span>
+              <span>listed in Nigeria</span>
               <SlidersHorizontal size={16} aria-hidden="true" />
             </div>
 
@@ -331,7 +334,7 @@ export default function BusinessesPage() {
                           </ButtonLink>
                           <a
                             href={business.whatsapp
-                              ? whatsappHref(business.whatsapp, `Hello ${business.name}, I found you on OyoConnect.`)
+                              ? whatsappHref(business.whatsapp, `Hello ${business.name}, I found you on DAMYRA.`)
                               : telHref(business.phone)}
                             target={business.whatsapp ? '_blank' : undefined}
                             rel={business.whatsapp ? 'noopener noreferrer' : undefined}
@@ -374,7 +377,7 @@ export default function BusinessesPage() {
                 <BriefcaseBusiness size={18} />
               </div>
               <h2>Own a business?</h2>
-              <p>Help more people in Oyo discover your business.</p>
+              <p>Help more people across Nigeria discover your business.</p>
               <ButtonLink
                 to={user?.role === 'business_owner' ? '/business/register' : '/list-business'}
                 variant="primary"

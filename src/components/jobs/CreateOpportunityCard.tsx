@@ -7,7 +7,7 @@ export function CreateOpportunityCard() {
       <div className="create-opportunity-card__content">
         <h3 className="create-opportunity-card__title">Create Opportunity</h3>
         <p className="create-opportunity-card__desc">
-          Post a job and connect with thousands of talented people across Oyo State.
+          Post a job and connect with thousands of talented people across Nigeria.
         </p>
         <ButtonLink
           to="/jobs/post"

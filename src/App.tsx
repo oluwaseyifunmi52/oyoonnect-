@@ -14,13 +14,14 @@ import { WalletLayout } from './layouts/WalletLayout'
 import { AffiliateLayout } from './layouts/AffiliateLayout'
 import { MessagesLayout } from './layouts/MessagesLayout'
 import { DashboardLayout } from './components/layout/DashboardLayout'
-import { MobileBottomNav } from './components/layout/MobileBottomNav'
 import { useAuth } from './context/AuthContext'
+import { MobileBottomNav } from './components/layout/MobileBottomNav'
 const MessagesLandingPage = lazy(() => import('./pages/MessagesLandingPage'))
 const ConversationPage = lazy(() => import('./pages/ConversationPage'))
 const WatchExperience = lazy(() => import('./pages/watch/WatchExperience'))
 
 const Home = lazy(() => import('./pages/Home'))
+const More = lazy(() => import('./pages/More'))
 const HomeSearchResults = lazy(() => import('./pages/HomeSearchResults'))
 const HomeBrowsePages = lazy(() => import('./pages/HomeBrowsePages'))
 const BusinessesPage = lazy(() => import('./pages/businesses/BusinessesPage'))
@@ -173,13 +174,13 @@ function App() {
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
-      <MobileBottomNav />
       <ScrollToTop />
       <Suspense fallback={<PageSkeleton />}>
         <ErrorBoundary>
           <Routes>
-            {/* Home dashboard has its own responsive navigation shell. */}
+            {/* Home has its own desktop shell and shares the mobile navigation. */}
             <Route path="/" element={<Home />} />
+            <Route path="/more" element={<More />} />
             <Route path="/search" element={<HomeSearchResults />} />
             <Route path="/nearby" element={<HomeBrowsePages variant="nearby" />} />
             <Route path="/marketplace" element={<HomeBrowsePages variant="marketplace" />} />
@@ -425,28 +426,28 @@ function App() {
             <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin/register" element={<AdminRegister />} />
-            <Route path="/admin/dashboard" element={<AdminLayout><AdminDashboard /></AdminLayout>} />
+            <Route path="/admin/dashboard" element={<AdminRoute><AdminLayout><AdminDashboard /></AdminLayout></AdminRoute>} />
             <Route path="/admin/pending" element={<AdminRoute><AdminLayout><PendingListings /></AdminLayout></AdminRoute>} />
-            <Route path="/admin/businesses" element={<AdminLayout><AdminBusinesses /></AdminLayout>} />
+            <Route path="/admin/businesses" element={<AdminRoute><AdminLayout><AdminBusinesses /></AdminLayout></AdminRoute>} />
             <Route path="/admin/businesses/:id" element={<AdminRoute><AdminLayout><BusinessProfile /></AdminLayout></AdminRoute>} />
             <Route path="/admin/listings" element={<Navigate to="/admin/businesses" replace />} />
-            <Route path="/admin/categories" element={<AdminLayout><AdminCategories /></AdminLayout>} />
-            <Route path="/admin/verification" element={<AdminLayout><AdminVerification /></AdminLayout>} />
-            <Route path="/admin/jobs" element={<AdminLayout><AdminJobs /></AdminLayout>} />
-            <Route path="/admin/job-applications" element={<AdminLayout><AdminJobApplications /></AdminLayout>} />
-            <Route path="/admin/job-categories" element={<AdminLayout><AdminJobCategories /></AdminLayout>} />
-            <Route path="/admin/community" element={<AdminLayout><AdminCommunity /></AdminLayout>} />
-            <Route path="/admin/community/moderation" element={<AdminLayout><AdminCommunityModeration /></AdminLayout>} />
-            <Route path="/admin/help" element={<AdminLayout><AdminHelp /></AdminLayout>} />
-            <Route path="/admin/payouts" element={<AdminLayout><AdminPayouts /></AdminLayout>} />
-            <Route path="/admin/users" element={<AdminLayout><AdminUsers /></AdminLayout>} />
-            <Route path="/admin/reports" element={<AdminLayout><AdminReports /></AdminLayout>} />
-            <Route path="/admin/providers" element={<AdminLayout><AdminProviders /></AdminLayout>} />
-            <Route path="/admin/services" element={<AdminLayout><AdminServices /></AdminLayout>} />
-            <Route path="/admin/service-requests" element={<AdminLayout><AdminServiceRequests /></AdminLayout>} />
-            <Route path="/admin/notifications" element={<AdminLayout><AdminNotifications /></AdminLayout>} />
-            <Route path="/admin/audit-logs" element={<AdminLayout><AdminAuditLogs /></AdminLayout>} />
-            <Route path="/admin/settings" element={<AdminLayout><AdminSettings /></AdminLayout>} />
+            <Route path="/admin/categories" element={<AdminRoute><AdminLayout><AdminCategories /></AdminLayout></AdminRoute>} />
+            <Route path="/admin/verification" element={<AdminRoute><AdminLayout><AdminVerification /></AdminLayout></AdminRoute>} />
+            <Route path="/admin/jobs" element={<AdminRoute><AdminLayout><AdminJobs /></AdminLayout></AdminRoute>} />
+            <Route path="/admin/job-applications" element={<AdminRoute><AdminLayout><AdminJobApplications /></AdminLayout></AdminRoute>} />
+            <Route path="/admin/job-categories" element={<AdminRoute><AdminLayout><AdminJobCategories /></AdminLayout></AdminRoute>} />
+            <Route path="/admin/community" element={<AdminRoute><AdminLayout><AdminCommunity /></AdminLayout></AdminRoute>} />
+            <Route path="/admin/community/moderation" element={<AdminRoute><AdminLayout><AdminCommunityModeration /></AdminLayout></AdminRoute>} />
+            <Route path="/admin/help" element={<AdminRoute><AdminLayout><AdminHelp /></AdminLayout></AdminRoute>} />
+            <Route path="/admin/payouts" element={<AdminRoute><AdminLayout><AdminPayouts /></AdminLayout></AdminRoute>} />
+            <Route path="/admin/users" element={<AdminRoute><AdminLayout><AdminUsers /></AdminLayout></AdminRoute>} />
+            <Route path="/admin/reports" element={<AdminRoute><AdminLayout><AdminReports /></AdminLayout></AdminRoute>} />
+            <Route path="/admin/providers" element={<AdminRoute><AdminLayout><AdminProviders /></AdminLayout></AdminRoute>} />
+            <Route path="/admin/services" element={<AdminRoute><AdminLayout><AdminServices /></AdminLayout></AdminRoute>} />
+            <Route path="/admin/service-requests" element={<AdminRoute><AdminLayout><AdminServiceRequests /></AdminLayout></AdminRoute>} />
+            <Route path="/admin/notifications" element={<AdminRoute><AdminLayout><AdminNotifications /></AdminLayout></AdminRoute>} />
+            <Route path="/admin/audit-logs" element={<AdminRoute><AdminLayout><AdminAuditLogs /></AdminLayout></AdminRoute>} />
+            <Route path="/admin/settings" element={<AdminRoute><AdminLayout><AdminSettings /></AdminLayout></AdminRoute>} />
 
             {/* Legacy owner / business-office dashboards consolidated */}
             <Route path="/owner/dashboard" element={<Navigate to="/business/dashboard" replace />} />
@@ -465,6 +466,7 @@ function App() {
             <Route path="/help/*" element={<LegacyHelpRedirect />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <MobileBottomNav />
         </ErrorBoundary>
       </Suspense>
     </BrowserRouter>

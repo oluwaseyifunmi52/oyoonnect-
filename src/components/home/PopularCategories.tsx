@@ -79,7 +79,7 @@ export function PopularCategories() {
           <SectionHeading
             eyebrow="Browse by category"
             title="Popular categories"
-            subtitle="From auto repair and catering to healthcare — find trusted businesses and essential services across Oyo State."
+            subtitle="From auto repair and catering to healthcare — find trusted businesses and essential services across Nigeria."
           />
           <ButtonLink to="/categories" variant="outline" size="md">
             View all categories <ArrowRight size={16} />

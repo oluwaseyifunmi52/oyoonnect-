@@ -31,7 +31,7 @@
 .watch-nav__link.is-active { color: #eafff3; background: linear-gradient(100deg, #08713f, #095734); box-shadow: inset 0 0 0 1px rgba(71, 241, 154, .18); }
 .watch-route-content { padding-top: 23px; }
 .watch-page { display: grid; gap: 23px; }
-.watch-hero { position: relative; display: grid; min-height: 340px; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); align-items: center; overflow: hidden; padding: clamp(26px, 4vw, 54px); border: 1px solid rgba(120, 232, 172, .18); border-radius: 20px; background: linear-gradient(90deg, rgba(5, 12, 8, .97) 0%, rgba(5, 12, 8, .91) 43%, rgba(5, 12, 8, .6) 100%), radial-gradient(ellipse at 78% 48%, rgba(15, 119, 76, .35), transparent 36%), url('/images/oyo-hero.jpg') center right / cover no-repeat; box-shadow: 0 20px 55px rgba(0, 0, 0, .22); isolation: isolate; }
+.watch-hero { position: relative; display: grid; min-height: 340px; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); align-items: center; overflow: hidden; padding: clamp(26px, 4vw, 54px); border: 1px solid rgba(120, 232, 172, .18); border-radius: 20px; background: linear-gradient(90deg, rgba(5, 12, 8, .97) 0%, rgba(5, 12, 8, .91) 43%, rgba(5, 12, 8, .6) 100%), radial-gradient(ellipse at 78% 48%, rgba(15, 119, 76, .35), transparent 36%), url('/images/Nigeria.jpeg') center right / cover no-repeat; box-shadow: 0 20px 55px rgba(0, 0, 0, .22); isolation: isolate; }
 .watch-hero::before { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(5, 12, 8, .24), transparent 80%); content: ''; }
 .watch-hero__copy { position: relative; z-index: 2; max-width: 620px; }
 .watch-hero__copy .watch-eyebrow { color: #6be8a7; }
@@ -264,3 +264,4 @@ html[data-theme='light'] .watch-muted, html[data-theme='light'] .watch-page-head
   .watch-nav__link, .watch-button { transition: none; }
   .watch-button:hover:not(:disabled) { transform: none; }
 }
+

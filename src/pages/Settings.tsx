@@ -38,7 +38,7 @@ const settingsCategories = [
       {
         key: 'appearance',
         title: 'Appearance',
-        description: 'Customize how OyoConnect looks and feels.',
+        description: 'Customize how DAMYRA looks and feels.',
         icon: Monitor,
       },
     ]
@@ -96,7 +96,7 @@ export function Settings() {
         <BackButton fallback="/dashboard" label="Back to dashboard" variant="ghost" size="sm" className="page-back-link" />
         <header className="settings-page-header">
           <h1>Settings</h1>
-          <p>Manage your account preferences and customize your OyoConnect experience.</p>
+          <p>Manage your account preferences and customize your DAMYRA experience.</p>
         </header>
 
         {settingsCategories.map((category) => (

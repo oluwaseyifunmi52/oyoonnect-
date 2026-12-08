@@ -91,12 +91,12 @@ export function DashboardLayout({ navItems, children, workspaceLabel }: Dashboar
       <div className="dash-sidebar__brand">
         <span className="dash-sidebar__logo" aria-hidden="true">OC</span>
         <div>
-          <p className="dash-sidebar__name">OyoConnect</p>
+          <p className="dash-sidebar__name">DAMYRA</p>
         </div>
       </div>
 
       <nav className="dash-sidebar__nav" aria-label="Platform and workspace navigation">
-        <div className="dash-sidebar__section-label" aria-hidden="true">OyoConnect</div>
+        <div className="dash-sidebar__section-label" aria-hidden="true">DAMYRA</div>
         {PLATFORM_NAV.map((item) => renderSidebarLink(item, false, closeDrawer))}
 
         <div className="dash-sidebar__divider" aria-hidden="true" />

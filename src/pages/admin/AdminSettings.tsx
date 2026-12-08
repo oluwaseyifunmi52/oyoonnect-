@@ -83,7 +83,7 @@ export function AdminSettings() {
                   type="email"
                   value={profile.email}
                   onChange={(e) => setProfile({ ...profile, email: e.target.value })}
-                  placeholder="admin@oyoconnect.ng"
+                  placeholder="admin@damyra.ng"
                 />
                 <Input
                   label="Phone Number"
@@ -188,3 +188,4 @@ const notificationsInitial = {
 }
 
 export default AdminSettings
+

@@ -72,7 +72,7 @@ export function AdminCommunityModeration() {
     <section className="admin-section" aria-labelledby="admin-community-moderation-title">
       <AdminPageHeader
         title="Community Moderation"
-        subtitle="Review, verify, and moderate community reports across Oyo State."
+        subtitle="Review, verify, and moderate community reports across Nigeria."
         icon={<Users size={20} />}
       />
 

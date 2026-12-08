@@ -52,7 +52,7 @@ function SocialMedia() {
         <div className="container">
           <ServiceUnavailable
             title="Social Media Services Unavailable"
-            description="Live social media services and pricing will appear here once OyoConnect connects to a service provider."
+            description="Live social media services and pricing will appear here once DAMYRA connects to a service provider."
             action={
               <p className="service-state__description" style={{ marginTop: '16px', fontSize: '13px', color: 'var(--subtle)' }}>
                 This is a frontend demo. Backend integration with a service provider is required for live service.

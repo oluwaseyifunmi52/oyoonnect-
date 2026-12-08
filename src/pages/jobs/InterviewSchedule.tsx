@@ -392,7 +392,7 @@ function InterviewSchedule() {
                     <label htmlFor="interview-location">Location <span className="required">*</span></label>
                     <Input
                       id="interview-location"
-                      placeholder="e.g. Conference Room A, Oyo State Secretariat"
+                      placeholder="e.g. Conference Room A, Federal Secretariat, Abuja"
                       value={formData.location}
                       onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                       required

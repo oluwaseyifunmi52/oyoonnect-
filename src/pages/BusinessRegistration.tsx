@@ -13,6 +13,7 @@ import { MediaUpload } from '../components/business/MediaUpload'
 import type { MediaItem } from '../components/business/MediaUpload'
 import { categories } from '../data/categories'
 import { locations, townsByLocation } from '../data/locations'
+import { nigerianStates } from '../data/nigeriaLocations'
 import { businessService } from '../services/businessService'
 import { apiClient } from '../services/apiClient'
 import { useAuth } from '../context/AuthContext'
@@ -84,7 +85,7 @@ const initialData: WizardData = {
   businessPhone: '',
   businessEmail: '',
   website: '',
-  state: 'Oyo',
+  state: '',
   lga: '',
   town: '',
   area: '',
@@ -477,11 +478,11 @@ export function BusinessRegistration() {
             <div className="business-registration__section">
               <h2 className="business-registration__section-title">Business Location</h2>
               <p className="business-registration__section-hint">
-                Select from the Oyo State locations already on OyoConnect.
+                Choose a state in Nigeria for your business.
               </p>
               <div className="form-grid">
                 <Select
-                  label="State" name="state" options={[{ value: 'Oyo', label: 'Oyo' }]} placeholder="Select state"
+                  label="State" name="state" options={nigerianStates.map((state) => ({ value: state.name, label: state.name === 'Federal Capital Territory' ? 'FCT (Abuja)' : state.name }))} placeholder="Select state"
                   value={data.state} error={errors.state} icon={<MapPin size={18} />}
                   onChange={(v) => setField('state', v)}
                 />
@@ -759,3 +760,4 @@ function GlobeIcon() {
 }
 
 export default BusinessRegistration
+

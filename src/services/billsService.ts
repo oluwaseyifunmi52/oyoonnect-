@@ -73,7 +73,7 @@ function createTransaction(opts: {
     updatedAt: new Date().toISOString(),
     completedAt: new Date().toISOString(),
     status: 'success',
-    receiptUrl: `https://oyoconnect.com/receipts/${generateTransactionId()}`,
+    receiptUrl: `${(import.meta.env.VITE_RECEIPT_BASE_URL || 'https://damyra.ng/receipts').replace(/\/$/, '')}/${generateTransactionId()}`,
   }
 }
 

@@ -6,6 +6,7 @@ import {
   GraduationCap, Key, Box, Gamepad2, Smartphone, User, Clapperboard, type LucideIcon,
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
+import { useTheme, type Theme } from '../../context/ThemeContext'
 
 type NavigationItem = { label: string; to: string; icon: LucideIcon; end?: boolean; secondary?: boolean; section?: string }
 
@@ -172,7 +173,7 @@ function CustomerSidebar({ open, onClose }: { open: boolean; onClose: () => void
           <span className="w-8 h-8 flex items-center justify-center border border-white/80 rounded-lg text-sm font-bold">
             OC
           </span>
-          <span className="font-semibold text-base">Oyo<span className="font-normal opacity-80">Connect</span></span>
+          <span className="font-semibold text-base">DAMYRA</span>
         </Link>
         <nav className="px-3" aria-label="Main">
           {navItems.map(({ label, to, icon: Icon, end }) => (
@@ -237,6 +238,7 @@ export function DashboardSidebar(props: DashboardSidebarProps) {
 function PlatformDashboardSidebar({ open, onClose, mode = 'platform', onSignOut, collapsed = false, onToggleCollapsed }: DashboardSidebarProps) {
   const { pathname, hash } = useLocation()
   const { logout, user } = useAuth()
+  const { theme, setTheme } = useTheme()
   const navigate = useNavigate()
 
   const handleLogout = async () => {
@@ -284,9 +286,9 @@ function PlatformDashboardSidebar({ open, onClose, mode = 'platform', onSignOut,
       {open && <button className="dashboard-sidebar-scrim" aria-label="Close navigation" onClick={onClose} />}
       <aside className={`dashboard-sidebar dashboard-sidebar--${mode}${open ? ' is-open' : ''}${collapsed && mode === 'services' ? ' is-collapsed' : ''}`} aria-label="Dashboard navigation">
         <div className="dashboard-sidebar-brand-row">
-          <Link className="dashboard-sidebar-brand" to={getBrandLink(mode)} onClick={onClose} title={collapsed && mode === 'services' ? 'OyoConnect' : undefined}>
-            <span className="dashboard-sidebar-logo" aria-hidden="true">OC</span>
-            <span>Oyo<span>Connect</span></span>
+          <Link className="dashboard-sidebar-brand" to={getBrandLink(mode)} onClick={onClose} title={collapsed && mode === 'services' ? 'DAMYRA' : undefined}>
+            <span className="dashboard-sidebar-logo" aria-hidden="true">D</span>
+            <span>DAMYRA</span>
           </Link>
           {mode === 'services' && onToggleCollapsed && (
             <button
@@ -337,8 +339,14 @@ function PlatformDashboardSidebar({ open, onClose, mode = 'platform', onSignOut,
         <div className="dashboard-sidebar-spacer" />
         {showProudCard && <div className="dashboard-proud-card">
           <span className="dashboard-proud-icon" aria-hidden="true">◎</span>
-          <span><strong>Proudly Oyo.</strong><small>Built for our people.</small></span>
+          <span><strong>Made for Nigeria.</strong><small>Connected, wherever you are.</small></span>
         </div>}
+        <fieldset className="dashboard-theme-switch" aria-label="Choose colour theme">
+          <legend>Theme</legend>
+          {(['light', 'dark', 'system'] as Theme[]).map((value) => <button type="button" key={value} aria-pressed={theme === value} onClick={() => setTheme(value)}>{value[0].toUpperCase()}{value.slice(1)}</button>)}
+        </fieldset>
+        {!user && <Link className="dashboard-sidebar-get-started" to="/signup" onClick={onClose}>Get started</Link>}
+        {!user && <Link className="dashboard-sidebar-signin" to="/login" onClick={onClose}>Sign in</Link>}
         <button className="dashboard-sidebar-logout" type="button" title={collapsed && mode === 'services' ? 'Sign out' : undefined} onClick={() => {
           onClose()
           if (onSignOut) onSignOut()
@@ -350,3 +358,5 @@ function PlatformDashboardSidebar({ open, onClose, mode = 'platform', onSignOut,
     </>
   )
 }
+
+

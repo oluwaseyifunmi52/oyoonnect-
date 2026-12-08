@@ -6,20 +6,20 @@ import { jobService } from './jobService'
 import { helpService } from './helpService'
 import { categories } from '../data/categories'
 
-export interface AskOyoQuery {
+export interface CommunitySearchQuery {
   query?: string
   category?: string
   location?: string
 }
 
-export interface AskOyoResult {
+export interface CommunitySearchResult {
   businesses: Business[]
   jobs: Job[]
   helpRequests: SupportRequest[]
   categories: typeof categories[0][]
 }
 
-export async function searchAskOyo(query: AskOyoQuery): Promise<AskOyoResult> {
+export async function searchCommunitySearch(query: CommunitySearchQuery): Promise<CommunitySearchResult> {
   const [businessResults, jobResults, helpResults] = await Promise.all([
     businessService.search({
       query: query.query,
@@ -56,7 +56,9 @@ export function getCategories(): typeof categories {
 }
 
 export function formatLocation(location?: string): string {
-  if (!location) return 'Oyo State'
+  if (!location) return 'All Nigeria'
   const parts = location.split(',').map((p) => p.trim())
-  return parts.length > 0 ? parts[0] : 'Oyo State'
+  return parts.length > 0 ? parts[0] : 'All Nigeria'
 }
+
+

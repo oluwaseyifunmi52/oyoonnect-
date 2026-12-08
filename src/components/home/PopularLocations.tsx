@@ -39,7 +39,7 @@ export function PopularLocations() {
         <SectionHeading
           eyebrow="Find it nearby"
           title="Popular locations"
-          subtitle="Businesses across the major cities and towns of Oyo State."
+          subtitle="Businesses across cities and towns throughout Nigeria."
         />
         <div className="location-grid">
           {locations.map((location) => {

@@ -233,7 +233,7 @@ function PropertyListings() {
                 updateFilters({ location: value || undefined, area: undefined, busStop: undefined })
               }}
               options={locations.map((l) => ({ value: l.name, label: l.name }))}
-              placeholder="All Oyo State"
+              placeholder="All Nigeria"
             />
           </div>
 
@@ -379,7 +379,7 @@ function PropertyListings() {
               title={hasAnyFilters ? 'No properties match your search' : 'No properties listed yet'}
               description={hasAnyFilters
                 ? 'Try a different keyword, clear some filters, or explore all rentals.'
-                : 'Be the first to list a verified property in Oyo State.'}
+                : 'Be the first to list a verified property in Nigeria.'}
               action={
                 <ButtonLink to={hasAnyFilters ? '/rentals' : '/owner/properties/new'} variant="primary">
                   {hasAnyFilters ? 'Clear all filters' : 'List a property'}

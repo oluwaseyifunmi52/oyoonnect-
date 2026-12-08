@@ -11,7 +11,7 @@ export default function ProviderServices() {
         <div>
           <span className="provider-panel__eyebrow">PROFESSIONAL WORKSPACE</span>
           <h1 className="provider-view__heading">My Services</h1>
-          <p className="provider-view__subheading">Manage the services you offer to customers across Oyo State.</p>
+          <p className="provider-view__subheading">Manage the services you offer to customers across Nigeria.</p>
         </div>
         <div className="provider-view__page-header-actions">
           <Button variant="primary" size="sm" disabled title="Service listing creation is not connected yet"><Plus className="provider-view__button-icon" /> Add Service</Button>

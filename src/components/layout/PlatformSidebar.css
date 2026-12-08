@@ -1,7 +1,7 @@
 .platform-sidebar,
 .platform-mobile-bar,
 .platform-sidebar-backdrop {
-  --platform-sidebar-width: 260px;
+  --platform-sidebar-width: 248px;
   box-sizing: border-box;
 }
 
@@ -20,7 +20,7 @@
   border-right: 1px solid var(--line);
   color: var(--ink);
   background: var(--surface);
-  box-shadow: 0 8px 28px rgba(10, 35, 24, .04);
+  box-shadow: var(--shadow);
 }
 
 .platform-sidebar-brand { padding: 0 8px 26px; }
@@ -44,7 +44,7 @@
 .platform-sidebar-link svg { flex: none; color: currentColor; }
 .platform-sidebar-link:hover { background: var(--surface-secondary); }
 .platform-sidebar-link.is-active,
-.platform-sidebar-link.is-active:hover { color: #fff; background: #0b5d3b; }
+.platform-sidebar-link.is-active:hover { color: var(--selected-text); background: var(--selected-bg); font-weight: 700; }
 .platform-sidebar-link:focus-visible,
 .platform-theme-toggle:focus-visible,
 .platform-sidebar-profile:focus-visible,
@@ -73,7 +73,7 @@
 .platform-theme-toggle svg { color: var(--indigo); }
 .platform-sidebar-auth { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
 .platform-sidebar-auth .btn { min-height: 44px; border-radius: 11px; font-weight: 650; }
-.platform-sidebar-auth .btn--primary { background: #0b5d3b; box-shadow: 0 4px 10px rgba(11, 93, 59, .15); }
+.platform-sidebar-auth .btn--primary { background: var(--primary); box-shadow: var(--shadow); }
 .platform-sidebar-auth .btn--outline { border-color: var(--line); color: var(--ink); }
 .platform-sidebar-account { display: grid; gap: 3px; padding-top: 12px; border-top: 1px solid var(--line); }
 .platform-sidebar-profile { min-width: 0; min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 5px 7px; border-radius: 10px; color: var(--ink); text-decoration: none; }
@@ -89,13 +89,13 @@
 
 .platform-mobile-bar { display: none; }
 .platform-mobile-menu { border: 0; color: var(--ink); background: transparent; cursor: pointer; }
+.platform-mobile-signin { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; margin-left: auto; padding: 0 16px; border: 1px solid var(--primary); border-radius: 12px; color: var(--primary); font-weight: 700; white-space: nowrap; }
+.platform-mobile-signin:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .platform-sidebar-backdrop { display: none; }
 
-[data-theme="dark"] .platform-sidebar { box-shadow: 0 8px 28px rgba(0, 0, 0, .18); }
-[data-theme="dark"] .platform-sidebar-link.is-active,
-[data-theme="dark"] .platform-sidebar-link.is-active:hover { color: #fff; background: #0b5d3b; }
+[data-theme="dark"] .platform-sidebar { box-shadow: var(--shadow); }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .platform-mobile-bar {
     position: sticky;
     top: 0;
@@ -121,10 +121,10 @@
     transform: translateX(-105%);
     visibility: hidden;
     transition: transform .22s ease, visibility .22s ease;
-    box-shadow: 14px 0 38px rgba(0, 0, 0, .18);
+    box-shadow: var(--shadow);
   }
   .platform-sidebar.is-open { transform: translateX(0); visibility: visible; }
-  .platform-sidebar-backdrop { position: fixed; inset: 0; z-index: 1100; display: block; border: 0; background: rgba(8, 20, 14, .48); cursor: default; }
+  .platform-sidebar-backdrop { position: fixed; inset: 0; z-index: 1100; display: block; border: 0; background: var(--overlay); cursor: default; }
 
   .public-layout__main { margin-left: 0; padding: 20px; }
   .public-layout > .footer { margin-left: 0; }

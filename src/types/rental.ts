@@ -169,7 +169,7 @@ export const emptyPropertyFormData: PropertyFormData = {
   price: 0,
   pricePeriod: 'monthly',
   negotiable: true,
-  state: 'Oyo',
+  state: '',
   lga: '',
   town: '',
   area: '',

@@ -453,7 +453,7 @@ export function RequestHelpPage() {
                     name="location"
                     value={formData.location}
                     onChange={(e) => handleInputChange('location', e.target.value)}
-                    placeholder="e.g., Ibadan, Oyo State (Area/LGA)"
+                    placeholder="e.g., e.g., Ikeja, Lagos (Area/LGA)"
                     required
                     error={errors.location}
                     hint="Your city/town and state. This helps local supporters find you."

@@ -18,13 +18,13 @@ export function PlatformSidebar() {
   const { resolved, setTheme } = useTheme()
   const navigate = useNavigate()
   const [drawerOpen, setDrawerOpen] = useState(false)
-  const [isMobile, setIsMobile] = useState(() => window.innerWidth <= 900)
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth <= 1023)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const sidebarRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const updateViewport = () => {
-      const mobile = window.innerWidth <= 900
+      const mobile = window.innerWidth <= 1023
       setIsMobile(mobile)
       if (!mobile) setDrawerOpen(false)
     }
@@ -92,7 +92,8 @@ export function PlatformSidebar() {
         >
           {drawerOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
         </button>
-        <Logo />
+        <Logo subtitle />
+        {!isAuthenticated && !initializing && !loading && <Link to="/login" className="platform-mobile-signin">Sign in</Link>}
       </header>
 
       {isMobile && drawerOpen && (
@@ -108,7 +109,7 @@ export function PlatformSidebar() {
         ref={sidebarRef}
         id="platform-sidebar"
         className={`platform-sidebar${drawerOpen ? ' is-open' : ''}`}
-        aria-label="OyoConnect platform sidebar"
+        aria-label="DAMYRA platform sidebar"
         aria-hidden={isMobile ? !drawerOpen : undefined}
       >
         <div className="platform-sidebar-brand"><Logo subtitle /></div>
@@ -155,8 +156,8 @@ export function PlatformSidebar() {
             </div>
           ) : (
             <div className="platform-sidebar-auth">
-              <ButtonLink to="/login" variant="outline" size="md" fullWidth onClick={closeDrawer}>Sign In</ButtonLink>
-              <ButtonLink to="/signup" variant="primary" size="md" fullWidth onClick={closeDrawer}>Get Started</ButtonLink>
+              <ButtonLink to="/login" variant="outline" size="md" fullWidth onClick={closeDrawer}>Sign in</ButtonLink>
+              <ButtonLink to="/signup" variant="primary" size="md" fullWidth onClick={closeDrawer}>Get started</ButtonLink>
             </div>
           )}
         </div>

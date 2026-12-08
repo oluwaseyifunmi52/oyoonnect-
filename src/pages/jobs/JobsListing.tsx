@@ -9,6 +9,8 @@ import { Select } from '../../components/ui/Input'
 import { Pagination } from '../../components/common/Pagination'
 import { useAuth } from '../../context/AuthContext'
 import { jobCategories } from '../../data/jobCategories'
+import { getSavedState, saveState } from '../../utils/savedState'
+import { nigerianStates } from '../../data/nigeriaLocations'
 import { sortJobs } from '../../data/jobs'
 import { applicationService, jobService, savedJobsService } from '../../services/jobService'
 import type { Job, JobFilters, EmploymentType, ExperienceLevel } from '../../types/jobs'
@@ -22,7 +24,7 @@ const EMPLOYMENT_FILTERS: { label: string; value: EmploymentType | '' }[] = [
   { label: 'Internship', value: 'internship' },
   { label: 'Remote', value: 'remote' },
 ]
-const LOCATION_OPTIONS = ['Ibadan', 'Oyo', 'Ogbomoso', 'Saki', 'Kisi', 'Igboho', 'Eruwa', 'Lanlate']
+const LOCATION_OPTIONS = nigerianStates.map((state) => state.name)
 const LOGO_COLORS = ['#e5f3e9', '#e3f1f5', '#fcefdc', '#eee8f7', '#e5f0f7']
 
 function timeAgo(value: string) {
@@ -98,6 +100,7 @@ export function JobsListing() {
   const [supportLoading, setSupportLoading] = useState(true)
   const [error, setError] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
+  const [savedState, setSavedState] = useState(getSavedState)
 
   const updateFilters = useCallback((updates: Partial<JobFilters>) => {
     const next = new URLSearchParams(searchParams)
@@ -115,14 +118,15 @@ export function JobsListing() {
     setError('')
     try {
       const found = await jobService.search(filters)
-      setJobs(sortJobs(found, filters.sort || 'newest'))
+      const byState = savedState === 'All Nigeria' ? found : found.filter((job) => job.location.state.toLowerCase() === savedState.toLowerCase() || (savedState === 'FCT (Abuja)' && job.location.state.toLowerCase() === 'federal capital territory'))
+      setJobs(sortJobs(byState, filters.sort || 'newest'))
     } catch (caught) {
       setJobs([])
       setError(caught instanceof Error ? caught.message : 'We could not load jobs right now.')
     } finally {
       setLoading(false)
     }
-  }, [filters])
+  }, [filters, savedState])
 
   useEffect(() => { void loadJobs() }, [loadJobs])
 
@@ -131,12 +135,15 @@ export function JobsListing() {
   useEffect(() => {
     let mounted = true
     Promise.all([jobService.getActive(), jobService.getFeatured()]).then(([active, featured]) => {
-      if (mounted) { setAllJobs(active); setFeaturedJobs(featured) }
+      if (mounted) {
+        const inState = (job: Job) => savedState === 'All Nigeria' || job.location.state.toLowerCase() === savedState.toLowerCase() || (savedState === 'FCT (Abuja)' && job.location.state.toLowerCase() === 'federal capital territory')
+        setAllJobs(active.filter(inState)); setFeaturedJobs(featured.filter(inState))
+      }
     }).catch(() => {
       if (mounted) { setAllJobs([]); setFeaturedJobs([]) }
     }).finally(() => { if (mounted) setSupportLoading(false) })
     return () => { mounted = false }
-  }, [])
+  }, [savedState])
 
   useEffect(() => {
     if (!user || !isAuthenticated) {
@@ -195,20 +202,20 @@ export function JobsListing() {
       <div className="jobs-redesign-layout">
         <div className="jobs-redesign-main">
           <section className="jobs-hero-redesign" aria-labelledby="jobs-hero-title">
-            <img className="jobs-hero-redesign__image" src="/images/oyo-hero.jpg" alt="" />
+            <img className="jobs-hero-redesign__image" src="/images/Nigeria.jpeg" alt="" />
             <div className="jobs-hero-redesign__overlay" />
             <div className="jobs-hero-redesign__content">
-              <span className="jobs-hero-redesign__eyebrow">OYO STATE, NIGERIA</span>
-              <h1 id="jobs-hero-title">Find your next job in Oyo</h1>
+              <span className="jobs-hero-redesign__eyebrow">Nigeria</span>
+              <h1 id="jobs-hero-title">Find your next job in Nigeria</h1>
               <p>Browse local jobs, internships and career opportunities near you.</p>
               <form className="jobs-hero-search" onSubmit={(event) => { event.preventDefault(); updateFilters({ query: searchInput.trim() || undefined }) }} role="search">
                 <SearchInput className="jobs-hero-search__query" value={searchInput} onChange={setSearchInput} onSearch={(value) => updateFilters({ query: value.trim() || undefined })} placeholder="Job title, skill or company" ariaLabel="Job title, skill or company" />
                 <span className="jobs-hero-search__divider" />
                 <label className="jobs-hero-search__location">
                   <MapPin size={16} aria-hidden="true" />
-                  <select aria-label="Job location" value={filters.location ?? ''} onChange={(event) => updateFilters({ location: event.target.value || undefined })}>
-                    <option value="">All Oyo State</option>
-                    {LOCATION_OPTIONS.map((location) => <option value={location} key={location}>{location}</option>)}
+                  <select aria-label="Job location" value={filters.location ?? savedState} onChange={(event) => { const state = event.target.value || 'All Nigeria'; saveState(state); setSavedState(state); updateFilters({ location: undefined }) }}>
+                    <option value="All Nigeria">All Nigeria</option>
+                    {LOCATION_OPTIONS.map((location) => <option value={location} key={location}>{location === 'Federal Capital Territory' ? 'FCT (Abuja)' : location}</option>)}
                   </select>
                 </label>
                 <button type="submit">Search jobs <ArrowRight size={16} aria-hidden="true" /></button>
@@ -231,8 +238,8 @@ export function JobsListing() {
             </div>
 
             <div className="jobs-redesign-list-heading">
-              <div><span className="jobs-redesign-eyebrow">LOCAL OPPORTUNITIES</span><h2 id="jobs-results-title">Jobs in Oyo State</h2></div>
-              <p>{loading ? 'Finding matching jobs…' : `Showing ${jobs.length} jobs in Oyo State`}</p>
+              <div><span className="jobs-redesign-eyebrow">LOCAL OPPORTUNITIES</span><h2 id="jobs-results-title">Jobs in Nigeria</h2></div>
+              <p>{loading ? 'Finding matching jobs…' : `Showing ${jobs.length} jobs in Nigeria`}</p>
             </div>
 
             {error ? (
@@ -241,7 +248,7 @@ export function JobsListing() {
               <div className="jobs-redesign-list" role="status" aria-label="Loading jobs">{Array.from({ length: 5 }).map((_, index) => <div className="jobs-redesign-skeleton" key={index}><span /><div><i /><i /><i /></div><span /><span /></div>)}</div>
             ) : jobs.length ? (
               <>
-                <div className="jobs-redesign-list" role="list" aria-label="Jobs in Oyo State">
+                <div className="jobs-redesign-list" role="list" aria-label="Jobs in Nigeria">
                   {paginated.items.map((job) => {
                     const saved = savedIds.has(job.id)
                     return (
@@ -265,7 +272,7 @@ export function JobsListing() {
         </div>
 
         <aside className="jobs-redesign-rail" aria-label="Job seeker tools">
-          {isBusinessOwner && <section className="jobs-redesign-hiring"><span><BriefcaseBusiness size={18} aria-hidden="true" /></span><h2>Hiring in Oyo State?</h2><p>Reach local talent and find the right people for your team.</p><Link to="/jobs/post">Post a Job <ArrowRight size={15} aria-hidden="true" /></Link></section>}
+          {isBusinessOwner && <section className="jobs-redesign-hiring"><span><BriefcaseBusiness size={18} aria-hidden="true" /></span><h2>Hiring in Nigeria?</h2><p>Reach local talent and find the right people for your team.</p><Link to="/jobs/post">Post a Job <ArrowRight size={15} aria-hidden="true" /></Link></section>}
 
           <section className="jobs-redesign-rail-card"><div className="jobs-redesign-rail-heading"><div><span className="jobs-redesign-eyebrow">EXPLORE</span><h2>Browse by category</h2></div><BriefcaseBusiness size={17} aria-hidden="true" /></div><div className="jobs-redesign-category-list">{jobCategories.slice(0, 8).map((category) => <button type="button" key={category.slug} onClick={() => updateFilters({ category: category.slug })} className={filters.category === category.slug ? 'is-active' : ''}><span className="jobs-redesign-category-icon"><CategoryIcon categorySlug={category.slug} /></span><span>{category.name}</span><small>{supportLoading ? '—' : categoryCounts[category.slug] ?? 0}</small></button>)}</div></section>
 
@@ -279,3 +286,5 @@ export function JobsListing() {
 }
 
 export default JobsListing
+
+

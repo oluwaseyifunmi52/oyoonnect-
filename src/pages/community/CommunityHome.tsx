@@ -4,6 +4,7 @@ import { AlertCircle, ArrowRight, CalendarDays, Check, Flag, Heart, MapPin, Mess
 import { communityReportsService } from '../../services/communityReportsService'
 import type { CommunityReport, CommunityReportStats } from '../../types/community'
 import { communityCategoryBySlug } from '../../data/communityCategories'
+import { getSavedState } from '../../utils/savedState'
 import { SearchInput } from '../../components/ui/SearchInput'
 import './CommunityHome.css'
 
@@ -35,6 +36,7 @@ export function CommunityHome() {
   const [activeTab, setActiveTab] = useState<FeedTab>('Latest')
   const [shareCopied, setShareCopied] = useState<string | null>(null)
   const query = searchParams.get('search') || ''
+  const savedState = getSavedState()
 
   const loadCommunity = useCallback(async () => {
     setLoading(true)
@@ -56,6 +58,7 @@ export function CommunityHome() {
   useEffect(() => { void loadCommunity() }, [loadCommunity])
 
   const visibleReports = useMemo(() => reports.filter((report) => {
+    const stateMatch = savedState === 'All Nigeria' || report.location.state.toLowerCase() === savedState.toLowerCase() || (savedState === 'FCT (Abuja)' && report.location.state.toLowerCase() === 'federal capital territory')
     const text = `${report.title} ${report.description} ${report.category} ${report.location.lga} ${report.location.town}`.toLowerCase()
     const queryMatch = !query || text.includes(query.toLowerCase())
     const typeMatch = activeTab === 'Latest' || activeTab === 'Reports'
@@ -65,9 +68,9 @@ export function CommunityHome() {
         : activeTab === 'Events'
           ? report.category.toLowerCase() === 'events'
           : false
-    return queryMatch && typeMatch
-  }), [activeTab, query, reports])
-  const openReports = useMemo(() => reports.filter((report) => report.status === 'pending' || report.status === 'urgent' || report.status === 'verified').slice(0, 4), [reports])
+    return queryMatch && typeMatch && stateMatch
+  }), [activeTab, query, reports, savedState])
+  const openReports = useMemo(() => reports.filter((report) => (savedState === 'All Nigeria' || report.location.state.toLowerCase() === savedState.toLowerCase() || (savedState === 'FCT (Abuja)' && report.location.state.toLowerCase() === 'federal capital territory')) && (report.status === 'pending' || report.status === 'urgent' || report.status === 'verified')).slice(0, 4), [reports, savedState])
   const changeSearch = (value: string) => {
     const next = new URLSearchParams(searchParams)
     if (value.trim()) next.set('search', value.trim())
@@ -103,8 +106,8 @@ export function CommunityHome() {
       <div className="community-feed-frame">
         <section className="community-feed-hero">
           <div className="community-feed-hero__content">
-            <span className="community-feed-eyebrow">YOUR COMMUNITY · OYO STATE</span>
-            <h1>Together for a better Oyo</h1>
+            <span className="community-feed-eyebrow">YOUR COMMUNITY · NIGERIA</span>
+            <h1>Nigeria, Connected.</h1>
             <p>See what’s happening nearby and share verified issues with your community.</p>
             <div className="community-feed-search"><SearchInput value={query} onChange={changeSearch} placeholder="Search reports and updates" ariaLabel="Search community activity" /></div>
           </div>
@@ -112,7 +115,7 @@ export function CommunityHome() {
 
         <div className="community-feed-columns">
           <main className="community-feed-main">
-            {stats && <section className="community-feed-stats" aria-label="Community report summary"><div><strong>{stats.totalReports.toLocaleString()}</strong><span>Total reports</span></div><div><strong>{stats.reportsThisWeek.toLocaleString()}</strong><span>This week</span></div><div><strong>{stats.verifiedReports.toLocaleString()}</strong><span>Verified</span></div><div><strong>{stats.resolvedReports.toLocaleString()}</strong><span>Resolved</span></div></section>}
+            {stats && savedState === 'All Nigeria' && <section className="community-feed-stats" aria-label="Community report summary"><div><strong>{stats.totalReports.toLocaleString()}</strong><span>Total reports</span></div><div><strong>{stats.reportsThisWeek.toLocaleString()}</strong><span>This week</span></div><div><strong>{stats.verifiedReports.toLocaleString()}</strong><span>Verified</span></div><div><strong>{stats.resolvedReports.toLocaleString()}</strong><span>Resolved</span></div></section>}
             <div className="community-feed-tabs" role="tablist" aria-label="Community feed filters">{FEED_TABS.map((tab) => <button key={tab} role="tab" aria-selected={activeTab === tab} className={activeTab === tab ? 'is-active' : ''} onClick={() => setActiveTab(tab)}>{tab}</button>)}</div>
 
             <section className="community-feed-compose"><span className="community-feed-compose__icon"><UsersRound size={18} /></span><div><strong>Share an update</strong><p>Let your neighbors know about something that needs attention.</p></div><Link to="/community/report"><Flag size={15} /> Report an issue</Link></section>

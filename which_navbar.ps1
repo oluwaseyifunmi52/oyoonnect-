@@ -1,5 +1,5 @@
 & {
-    Push-Location C:\Users\USER\OneDrive\Desktop\OyoConnect
+    Push-Location $PSScriptRoot
     try {
         Get-ChildItem -Path "src/layouts" -Filter "*.tsx" -File | ForEach-Object {
             $content = Get-Content $_.FullName

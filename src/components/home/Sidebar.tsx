@@ -18,7 +18,7 @@ export function Sidebar() {
   return (
     <aside className="sidebar">
       <div className="sidebar__logo">
-        <h2>OyoConnect</h2>
+        <h2>DAMYRA</h2>
       </div>
       <nav>
         {SIDEBAR_NAV.map((item) => (
@@ -50,7 +50,7 @@ export function Sidebar() {
         </a>
       </div>
       <div className="sidebar__bottom">
-        <p>Proudly Oyo. Built for our people.</p>
+        <p>Made for Nigeria. Connected, wherever you are.</p>
       </div>
     </aside>
   )

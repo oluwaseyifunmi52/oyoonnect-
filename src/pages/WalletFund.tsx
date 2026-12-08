@@ -140,7 +140,7 @@ function WalletFund() {
         <SectionHeading
           eyebrow="Wallet"
           title="Fund Wallet"
-          subtitle="Add money securely to your OyoConnect wallet using your dedicated funding account."
+          subtitle="Add money securely to your DAMYRA wallet using your dedicated funding account."
         />
 
         {/* Current Wallet Balance */}
@@ -306,7 +306,7 @@ function WalletFund() {
                 Identity verification will be required before certain financial features can be activated.
               </p>
               <p className="wallet-verification-card__description--muted">
-                Secure verification will be available when OyoConnect's backend and approved payment provider integration are ready.
+                Secure verification will be available when DAMYRA's backend and approved payment provider integration are ready.
               </p>
             </div>
             <button type="button" className="btn btn--outline wallet-verification-card__btn" disabled>

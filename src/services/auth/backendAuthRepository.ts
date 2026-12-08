@@ -1,12 +1,20 @@
 import type { AuthRepository, AuthUser, Capability, LoginCredentials, RegisterData } from './types'
 import { AuthError } from './types'
+import { migrateStorageKeys } from '../../utils/storageMigration'
 
 const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, '')
-const ACCESS_TOKEN_KEY = 'oyoconnect_vtu_backend_token'
-const REFRESH_TOKEN_KEY = 'oyoconnect_vtu_backend_refresh'
-const TOKEN_STORAGE_KEY = 'oyoconnect_auth_token_storage'
-const PROFILE_STORAGE_KEY = 'oyoconnect_user'
-const SESSION_STORAGE_KEY = 'oyoconnect_auth'
+const ACCESS_TOKEN_KEY = 'damyra_vtu_backend_token'
+const REFRESH_TOKEN_KEY = 'damyra_vtu_backend_refresh'
+const TOKEN_STORAGE_KEY = 'damyra_auth_token_storage'
+const PROFILE_STORAGE_KEY = 'damyra_user'
+const SESSION_STORAGE_KEY = 'damyra_auth'
+if (typeof window !== 'undefined') migrateStorageKeys([
+  { oldKey: 'oyoconnect_vtu_backend_token', newKey: ACCESS_TOKEN_KEY },
+  { oldKey: 'oyoconnect_vtu_backend_refresh', newKey: REFRESH_TOKEN_KEY },
+  { oldKey: 'oyoconnect_auth_token_storage', newKey: TOKEN_STORAGE_KEY },
+  { oldKey: 'oyoconnect_user', newKey: PROFILE_STORAGE_KEY },
+  { oldKey: 'oyoconnect_auth', newKey: SESSION_STORAGE_KEY },
+])
 
 interface AuthResponse {
   user: AuthUser

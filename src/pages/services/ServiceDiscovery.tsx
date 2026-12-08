@@ -48,7 +48,7 @@ const serviceLinks: ServiceLink[] = [
   { label: 'Digital products', description: 'Digital product orders are not connected yet.', path: '/services/digital-products', icon: Monitor, availability: 'unavailable' },
   { label: 'Games', description: 'Game credits and gift cards are not connected yet.', path: '/services/games', icon: Gamepad2, availability: 'unavailable' },
   { label: 'Social media', description: 'Social media orders are not connected yet.', path: '/services/social-media', icon: Share2, availability: 'unavailable' },
-  { label: 'Wallet', description: 'Open your OyoConnect wallet and account activity.', path: '/services/wallet', icon: WalletCards, availability: 'account' },
+  { label: 'Wallet', description: 'Open your DAMYRA wallet and account activity.', path: '/services/wallet', icon: WalletCards, availability: 'account' },
   { label: 'Profile', description: 'Manage your account details and preferences.', path: '/services/profile', icon: UserRound, availability: 'account' },
 ]
 
@@ -72,7 +72,7 @@ export default function ServiceDiscovery() {
 
   useEffect(() => {
     let active = true
-    const token = sessionStorage.getItem('oyoconnect_vtu_backend_token')
+    const token = sessionStorage.getItem('DAMYRA_vtu_backend_token')
     if (!token) {
       setAccountLoading(false)
       return () => { active = false }
@@ -116,9 +116,9 @@ export default function ServiceDiscovery() {
     <main className="services-home">
       <header className="services-home__intro">
         <div>
-          <span className="services-home__eyebrow">OyoConnect Services</span>
+          <span className="services-home__eyebrow">DAMYRA Services</span>
           <h1>{firstName ? `Good to see you, ${firstName}` : 'Services for everyday needs'}</h1>
-          <p>Pay for supported services and find trusted professionals across Oyo State.</p>
+          <p>Pay for supported services and find trusted professionals across Nigeria.</p>
         </div>
         <div className="services-home__search">
           <SearchInput
@@ -133,7 +133,7 @@ export default function ServiceDiscovery() {
       <section className="services-home__summary-grid" aria-label="Wallet and payment information">
         <article className="services-home__wallet-card">
           <div className="services-home__wallet-copy">
-            <span className="services-home__wallet-label"><WalletCards size={17} /> OyoConnect wallet</span>
+            <span className="services-home__wallet-label"><WalletCards size={17} /> DAMYRA wallet</span>
             <strong aria-live="polite">
               {accountLoading ? 'Loading balance…' : balanceKobo === null ? '—' : formatVtuMoney(balanceKobo)}
             </strong>
@@ -142,7 +142,7 @@ export default function ServiceDiscovery() {
                 ? 'Reconnect your account on Data or Airtime to refresh wallet details.'
                 : balanceKobo === null
                   ? 'Connect your account on Data or Airtime to view your live balance.'
-                  : 'Balance returned by your OyoConnect account.'}
+                  : 'Balance returned by your DAMYRA account.'}
             </span>
           </div>
           <div className="services-home__wallet-actions">
@@ -271,7 +271,7 @@ export default function ServiceDiscovery() {
           <span className="services-home__provider-icon"><BriefcaseBusiness size={21} /></span>
           <span className="services-home__section-kicker">Local professionals</span>
           <h2>Find trusted services nearby</h2>
-          <p>Browse providers by category or request help from professionals in Oyo State.</p>
+          <p>Browse providers by category or request help from professionals in Nigeria.</p>
           <ButtonLink to="/provider/onboarding" variant="secondary" size="sm">Offer your services <ArrowRight size={15} /></ButtonLink>
         </aside>
       </section>
@@ -279,7 +279,7 @@ export default function ServiceDiscovery() {
       <section className="services-home__section services-home__local" aria-labelledby="services-home-local-title">
         <div className="services-home__section-heading">
           <div>
-            <span className="services-home__section-kicker">Oyo State marketplace</span>
+            <span className="services-home__section-kicker">Nigeria marketplace</span>
             <h2 id="services-home-local-title">Browse professional categories</h2>
           </div>
           <Link to="/services/request">Request a service <ArrowRight size={15} /></Link>
@@ -311,3 +311,4 @@ export default function ServiceDiscovery() {
     </main>
   )
 }
+

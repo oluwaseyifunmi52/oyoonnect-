@@ -172,7 +172,7 @@ export default function MessagesLandingPage() {
   return (
     <div className={`messages-workspace${conversationId ? ' has-open-chat' : ''}`}>
       <div className="messages-workspace__heading"><div><span>YOUR INBOX</span><h1>Messages</h1><p>Stay in touch with businesses and support teams.</p></div><div className="messages-unread-summary"><MessageCircle size={17} /><strong>{conversations.reduce((total, conversation) => total + conversation.unreadCount, 0)}</strong><span>unread</span></div></div>
-      <div className="messages-demo-notice" role="note"><strong>Local demo inbox</strong><span>Messages on this screen are saved in this browser. They are not delivered to another OyoConnect user.</span></div>
+      <div className="messages-demo-notice" role="note"><strong>Local demo inbox</strong><span>Messages on this screen are saved in this browser. They are not delivered to another DAMYRA user.</span></div>
       <nav className="messages-social-nav" aria-label="Messaging and social sections">{([
         ['inbox', 'Inbox'], ['people', 'People'], ['groups', 'Groups'], ['status', 'Status'], ['requests', 'Requests'],
       ] as const).map(([value, label]) => <button key={value} type="button" aria-current={section === value ? 'page' : undefined} className={section === value ? 'is-active' : ''} onClick={() => setSection(value)}>{label}</button>)}</nav>
@@ -191,7 +191,7 @@ export default function MessagesLandingPage() {
 
         <section className="messages-chat-pane" aria-label="Open conversation">
           {displayConversation ? <>
-            <header className="messages-chat-header"><button className="messages-back" onClick={() => navigate('/messages')} aria-label="Back to conversations"><ArrowLeft size={18} /></button><span className="messages-avatar">{displayConversation.participantAvatar ? <img src={displayConversation.participantAvatar} alt="" /> : personInitials(displayConversation.participantName)}</span><div><strong>{displayConversation.participantName || 'Conversation'}</strong><small>{displayConversation.context === 'BUSINESS_ENQUIRY' ? 'Business conversation' : displayConversation.context === 'JOB_APPLICATION' ? 'Job application' : 'OyoConnect conversation'}</small></div></header>
+            <header className="messages-chat-header"><button className="messages-back" onClick={() => navigate('/messages')} aria-label="Back to conversations"><ArrowLeft size={18} /></button><span className="messages-avatar">{displayConversation.participantAvatar ? <img src={displayConversation.participantAvatar} alt="" /> : personInitials(displayConversation.participantName)}</span><div><strong>{displayConversation.participantName || 'Conversation'}</strong><small>{displayConversation.context === 'BUSINESS_ENQUIRY' ? 'Business conversation' : displayConversation.context === 'JOB_APPLICATION' ? 'Job application' : 'DAMYRA conversation'}</small></div></header>
             <div className="messages-chat-context">{displayConversation.jobTitle && <span>{displayConversation.jobTitle}</span>}{displayConversation.employerName && <span>{displayConversation.employerName}</span>}{!displayConversation.jobTitle && !displayConversation.employerName && <span>Local demo conversation · not delivered</span>}</div>
             <div className="messages-chat-history" aria-live="polite">{displayMessages.length ? displayMessages.map((message) => {
               const sent = message.senderId === displayConversation.participantId

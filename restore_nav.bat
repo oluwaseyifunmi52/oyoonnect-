@@ -1,5 +1,5 @@
 @echo off
-cd C:\Users\USER\OneDrive\Desktop\OyoConnect
+cd /d "%~dp0"
 git checkout src/components/layout/Navbar.tsx
 echo Done
 pause

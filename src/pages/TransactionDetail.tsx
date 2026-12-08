@@ -60,7 +60,7 @@ function TransactionDetail() {
   const downloadReceipt = async () => {
     if (!transaction) return
     const receipt = `
-OyoConnect Transaction Receipt
+DAMYRA Transaction Receipt
 ==============================
 
 Transaction ID: ${transaction.id}
@@ -94,7 +94,7 @@ Generated on ${new Date().toLocaleString()}
   const shareReceipt = async () => {
     if (!transaction) return
     const text = `
-OyoConnect Transaction Receipt
+DAMYRA Transaction Receipt
 Transaction ID: ${transaction.id}
 Reference: ${transaction.reference}
 Status: ${transaction.status.toUpperCase()}
@@ -105,7 +105,7 @@ Date: ${new Date(transaction.createdAt).toLocaleString()}
     if (navigator.share) {
       try {
         await navigator.share({
-          title: 'OyoConnect Transaction Receipt',
+          title: 'DAMYRA Transaction Receipt',
           text,
         })
       } catch {

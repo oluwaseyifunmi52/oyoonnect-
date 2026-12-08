@@ -7,7 +7,7 @@ export function AdminCommunity() {
     <section className="admin-section" aria-labelledby="admin-community-title">
       <AdminPageHeader
         title="Community"
-        subtitle="Review and moderate community reports across Oyo State."
+        subtitle="Review and moderate community reports across Nigeria."
         icon={<Users size={20} />}
       />
 

@@ -116,10 +116,10 @@ export function getDirectionsUrl(latitude: number, longitude: number, businessNa
 }
 
 const mockLocations: Record<string, string> = {
-  '7.4333,3.9000': 'Bodija, Ibadan, Oyo State, Nigeria',
-  '7.3833,3.8833': 'Ring Road, Ibadan, Oyo State, Nigeria',
-  '7.4167,3.9333': 'Sango, Ibadan, Oyo State, Nigeria',
-  '7.4333,3.8833': 'Agodi, Ibadan, Oyo State, Nigeria',
+  '7.4333,3.9000': 'Bodija, Ibadan, Nigeria',
+  '7.3833,3.8833': 'Ring Road, Ibadan, Nigeria',
+  '7.4167,3.9333': 'Sango, Ibadan, Nigeria',
+  '7.4333,3.8833': 'Agodi, Ibadan, Nigeria',
 }
 
 function mockReverseGeocode(latitude: number, longitude: number): string | null {

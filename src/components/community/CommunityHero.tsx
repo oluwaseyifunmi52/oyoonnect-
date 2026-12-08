@@ -13,7 +13,7 @@ export function CommunityHero({ onReportClick, onBrowseClick }: CommunityHeroPro
       <div className="community-hero__content">
         <h1 className="community-hero__title">Community Updates</h1>
         <p className="community-hero__subtitle">
-          Stay informed about what&#39;s happening in your neighborhood across Oyo State.
+          Stay informed about what&#39;s happening in your neighborhood across Nigeria.
           Report issues, share updates, and help your community stay connected.
         </p>
         <div className="community-hero__actions">

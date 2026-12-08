@@ -32,7 +32,7 @@ function JobsCTA() {
         <SectionHeading
           eyebrow="Work & Opportunities"
           title="Find Your Next Opportunity"
-          subtitle="Discover jobs, internships, apprenticeships and local opportunities across Oyo State."
+          subtitle="Discover jobs, internships, apprenticeships and local opportunities across Nigeria."
         />
 
         <div className="jobs-cta__content">
@@ -75,7 +75,7 @@ function JobsCTA() {
                 <Search size={28} aria-hidden="true" />
               </div>
               <h3>Browse All Jobs</h3>
-              <p>Search and filter thousands of opportunities across Oyo State.</p>
+              <p>Search and filter thousands of opportunities across Nigeria.</p>
               <Link to="/jobs" className="btn btn--primary">
                 <Search size={18} aria-hidden="true" />
                 Browse Jobs

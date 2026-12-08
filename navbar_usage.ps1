@@ -1,5 +1,5 @@
 & {
-    Push-Location C:\Users\USER\OneDrive\Desktop\OyoConnect
+    Push-Location $PSScriptRoot
     try {
         $files = @("src/layouts/PublicLayout.tsx", "src/layouts/CommunityLayout.tsx", "src/layouts/HelpLayout.tsx")
         foreach ($f in $files) {

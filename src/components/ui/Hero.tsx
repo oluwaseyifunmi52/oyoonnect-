@@ -51,7 +51,7 @@ export const Hero = Object.assign(
     return (
       <section className={`hero hero--${variant} ${className}`} {...props}>
         <div className="hero__image" aria-hidden="true">
-          <img src="/images/oyo-hero.jpg" alt="" loading="eager" />
+          <img src="/images/Nigeria.jpeg" alt="" loading="eager" />
           <div className="hero__gradient" />
         </div>
         <div className="hero__content">
@@ -70,7 +70,7 @@ export const Hero = Object.assign(
                     className="hero__location-select"
                     aria-label="Choose location"
                   >
-                    <option value="">All Oyo State</option>
+                    <option value="">All Nigeria</option>
                     {locationOptions.map((option) => (
                       <option key={option.value} value={option.value}>{option.label}</option>
                     ))}

@@ -71,7 +71,7 @@ export const propertyService = {
       pricePeriod: data.pricePeriod || 'monthly',
       negotiable: data.negotiable ?? false,
       location: data.location || {
-        state: 'Oyo',
+        state: '',
         lga: '',
         town: '',
         area: '',
@@ -248,3 +248,4 @@ export const propertyDraftService = {
     }
   },
 }
+

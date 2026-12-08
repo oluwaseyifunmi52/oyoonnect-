@@ -13,19 +13,19 @@ export function VerificationBadge({ status, size = 'md', showLabel = true }: Ver
       icon: ShieldCheck,
       label: 'Verified',
       tone: 'success' as const,
-      description: 'Request has been verified by OyoConnect team'
+      description: 'Request has been verified by DAMYRA team'
     },
     verification_pending: {
       icon: Clock,
       label: 'Pending Review',
       tone: 'brand' as const,
-      description: 'Request is under review by OyoConnect team'
+      description: 'Request is under review by DAMYRA team'
     },
     pending: {
       icon: Clock,
       label: 'Pending Review',
       tone: 'brand' as const,
-      description: 'Request is under review by OyoConnect team'
+      description: 'Request is under review by DAMYRA team'
     },
     failed: {
       icon: ShieldAlert,

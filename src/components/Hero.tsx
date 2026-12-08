@@ -39,22 +39,22 @@ export function Hero() {
   }
 
   return (
-    <section className="oyo-hero">
-      <div className="oyo-hero__content">
-        <div className="oyo-hero__eyebrow">
-          <MapPin className="oyo-hero__eyebrow-icon" aria-hidden="true" /> <span>OYO STATE, NIGERIA</span>
+    <section className="damyra-hero">
+      <div className="damyra-hero__content">
+        <div className="damyra-hero__eyebrow">
+          <MapPin className="damyra-hero__eyebrow-icon" aria-hidden="true" /> <span>Nigeria</span>
         </div>
 
-        <h1 className="oyo-hero__title">Together for a better Oyo</h1>
+        <h1 className="damyra-hero__title">Nigeria, Connected.</h1>
 
-        <p className="oyo-hero__text">
+        <p className="damyra-hero__text">
           Discover local services, jobs, businesses and community updates near you.
         </p>
 
-        <form className="oyo-hero__search" onSubmit={handleSubmit}>
+        <form className="damyra-hero__search" onSubmit={handleSubmit}>
           <svg
             aria-hidden="true"
-            className="oyo-hero__search svg"
+            className="damyra-hero__search svg"
             width={18}
             height={18}
             viewBox="0 0 24 24"
@@ -70,15 +70,15 @@ export function Hero() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search"
-            className="oyo-hero__search input"
+            className="damyra-hero__search input"
           />
 
           <select
             name="location"
             onChange={(e) => setLocation(e.target.value)}
-            className="oyo-hero__search select"
+            className="damyra-hero__search select"
           >
-            <option value="">All Oyo State</option>
+            <option value="">All Nigeria</option>
             {locations.map((location) => (
               <option key={location.id} value={location.name}>
                 {location.name}
@@ -88,7 +88,7 @@ export function Hero() {
 
           <button
             type="submit"
-            className="oyo-hero__search button"
+            className="damyra-hero__search button"
             aria-label="Search"
           >
             Search
@@ -98,3 +98,4 @@ export function Hero() {
     </section>
   )
 }
+

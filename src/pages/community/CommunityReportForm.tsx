@@ -537,7 +537,7 @@ export function CommunityReportForm() {
                     <div className="review-item">
                       <span className="review-label">Location</span>
                       <span className="review-value">
-                        {form.address}, {form.town}, {form.lga}, Oyo State
+                        {[form.address, form.town, form.lga].filter(Boolean).join(', ') || 'Nigeria'}
                         {form.area && ` (${form.area})`}
                       </span>
                     </div>
@@ -560,7 +560,7 @@ export function CommunityReportForm() {
                     <AlertCircle size={18} aria-hidden="true" />
                     <div>
                       <strong>Community Report Disclaimer:</strong> Your report will be publicly visible
-                      and marked as a "Community Report" until verified by OyoConnect moderation.
+                      and marked as a "Community Report" until verified by DAMYRA moderation.
                       Do not include personal information about others.
                       For emergencies, contact emergency services directly.
                     </div>

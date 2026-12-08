@@ -155,13 +155,13 @@ export default function UserDashboard() {
   if (isBusinessOwner) return <Navigate to="/business/dashboard" replace />
 
   const firstName = user?.name?.trim().split(/\s+/)[0]
-  const displayName = firstName ? `Welcome back, ${firstName}` : 'Welcome to OyoConnect'
+  const displayName = firstName ? `Welcome back, ${firstName}` : 'Welcome to DAMYRA'
 
   return (
     <>
       <DashboardHeader
         title={displayName}
-        subtitle="Here's an overview of your OyoConnect activity."
+        subtitle="Here's an overview of your DAMYRA activity."
       />
 
       {/* Attention / alerts section */}
@@ -212,7 +212,7 @@ export default function UserDashboard() {
             error={error ?? undefined}
             emptyIcon={<Clock size={24} />}
             emptyTitle="No recent activity"
-            emptyDescription="Your activity on OyoConnect — job applications, help requests, and saved items — will appear here."
+            emptyDescription="Your activity on DAMYRA — job applications, help requests, and saved items — will appear here."
             emptyAction={
               <div className="dash-empty__actions">
                 <ButtonLink to="/jobs" variant="primary" size="sm">Browse Jobs</ButtonLink>

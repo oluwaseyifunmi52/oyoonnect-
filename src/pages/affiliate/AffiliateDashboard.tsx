@@ -10,7 +10,7 @@ function AffiliateDashboard() {
         <SectionHeading
           eyebrow="Share & Earn"
           title="Affiliate Program Coming Soon"
-          subtitle="We're building a referral program where you can earn by sharing OyoConnect with others. Stay tuned!"
+          subtitle="We're building a referral program where you can earn by sharing DAMYRA with others. Stay tuned!"
         />
         <EmptyState
           icon={<Construction size={48} />}

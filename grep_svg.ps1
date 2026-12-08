@@ -1,5 +1,5 @@
 & {
-    Push-Location C:\Users\USER\OneDrive\Desktop\OyoConnect
+    Push-Location $PSScriptRoot
     try {
         grep -n "svg" src/components/help/ReportButton.tsx src/components/help/SupportAmountSelector.tsx
     } finally {

@@ -4,14 +4,14 @@ export interface NavItem {
 }
 
 export const siteConfig = {
-  name: 'OyoConnect',
-  tagline: 'Find trusted businesses, services & jobs in Oyo State',
+  name: 'DAMYRA',
+  tagline: 'Nigeria, Connected.',
   description:
-    'OyoConnect is the easiest way to discover trusted businesses, verified services, local professionals and job opportunities across Oyo State, Nigeria.',
-  state: 'Oyo State, Nigeria',
-  email: 'oyoconnect5@gmail.com',
-  phone: '+234 816 670 9577',
-  url: 'https://oyoconnect.ng',
+    'DAMYRA helps people find trusted services, businesses, jobs and community opportunities across Nigeria.',
+  state: 'Nigeria',
+  email: 'hello@damyra.ng',
+  phone: '+234 800 DAMYRA',
+  url: 'https://damyra.ng',
   // Core platform modules — flat navigation, no submenus
   nav: [
     { label: 'Home', to: '/' },

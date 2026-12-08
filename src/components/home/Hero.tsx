@@ -9,10 +9,10 @@ export function Hero() {
         overflow: 'hidden',
         backgroundColor: '#064e3b',
       }}
-      aria-label="Oyo State hero banner"
+      aria-label="DAMYRA Nigeria banner"
     >
       <img
-        src="/images/oyo-hero.jpg"
+        src="/images/Nigeria.jpeg"
         alt=""
         style={{
           position: 'absolute',
@@ -35,3 +35,4 @@ export function Hero() {
     </section>
   )
 }
+

@@ -4,6 +4,7 @@ import { getAreasForLocation, getBusStopsForLocation, locations } from '../../da
 import { LocationSelector } from './LocationSelector'
 import { Select } from '../ui/Input'
 import { PRICE_RANGES } from '../../types/business'
+import { nigerianStates } from '../../data/nigeriaLocations'
 
 interface SearchFilters {
   query?: string
@@ -90,7 +91,7 @@ export function SearchFilters({
             })
           }
           ariaLabel="Filter by location"
-          placeholder="All Oyo State"
+          placeholder="All Nigeria"
         />
       </div>
 

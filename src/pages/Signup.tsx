@@ -186,15 +186,15 @@ export default function Signup() {
       <div className="login-page__hero" aria-hidden="true">
         <div className="login-page__hero-gradient" />
         <img
-          src="/images/oyo-hero.jpg"
+          src="/images/Nigeria.jpeg"
           alt=""
           className="login-page__hero-image"
           loading="eager"
         />
         <div className="login-page__hero-content">
           <Logo subtitle />
-          <p className="login-page__eyebrow">OYO STATE, NIGERIA</p>
-          <h1 className="login-page__hero-title">Together for a better Oyo</h1>
+          <p className="login-page__eyebrow">Nigeria</p>
+          <h1 className="login-page__hero-title">Nigeria, Connected.</h1>
           <p className="login-page__hero-description">
             One platform to find services, hire talent, grow your business,
             and connect with your community across all 33 LGAs.
@@ -208,7 +208,7 @@ export default function Signup() {
             <Logo subtitle link={false} />
             <h1 className="section-heading__title">Create your account</h1>
             <p className="section-heading__subtitle">
-              One account for everything in Oyo State — run a business, offer services, or find what you need.
+              One account for everything in Nigeria — run a business, offer services, or find what you need.
             </p>
           </div>
 
@@ -396,7 +396,7 @@ export default function Signup() {
                   ? 'Finish your business profile to start listing services.'
                   : accountType === 'service_provider'
                     ? 'Complete your provider profile so customers can find you.'
-                    : 'Start exploring services and opportunities around Oyo State.'}
+                    : 'Start exploring services and opportunities across Nigeria.'}
               </p>
               <div className="signup-actions signup-actions--stack">
                 {accountType === 'business_owner' && (
@@ -424,3 +424,6 @@ export default function Signup() {
     </main>
   )
 }
+
+
+

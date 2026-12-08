@@ -127,7 +127,7 @@ function AdminRegister() {
               type="email"
               value={form.email}
               onChange={(event) => setField('email', event.target.value)}
-              placeholder="admin@oyoconnect.ng"
+              placeholder="admin@damyra.ng"
               autoComplete="email"
               error={fieldErrors.email}
               required
@@ -194,3 +194,4 @@ function AdminRegister() {
 }
 
 export default AdminRegister
+

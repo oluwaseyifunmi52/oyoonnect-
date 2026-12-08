@@ -41,7 +41,7 @@ export default function AccountPage() {
         <header className="account-page__header">
           <h1 className="account-page__title">Account &amp; workspaces</h1>
           <p className="account-page__subtitle">
-            One OyoConnect account powers every workspace. Upgrade anytime — no new login required.
+            One DAMYRA account powers every workspace. Upgrade anytime — no new login required.
           </p>
         </header>
 

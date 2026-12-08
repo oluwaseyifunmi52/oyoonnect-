@@ -49,7 +49,7 @@ export const jobService = {
       experienceLevel: partial.experienceLevel || 'entry',
       salary: partial.salary,
       location: partial.location || {
-        state: 'Oyo',
+        state: '',
         lga: partial.lga || '',
         town: partial.town || '',
         area: partial.area || '',
@@ -514,3 +514,4 @@ export const savedJobsService = {
     }
   },
 }
+

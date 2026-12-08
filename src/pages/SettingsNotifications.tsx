@@ -75,16 +75,16 @@ export function SettingsNotifications() {
     },
     {
       title: 'Community & Help',
-      description: 'Updates about OyoConnect Help and community requests.',
+      description: 'Updates about DAMYRA Help and community requests.',
       items: [
         { key: 'helpUpdates', title: 'Help updates', description: 'Receive updates about support requests you\'re following.' },
       ]
     },
     {
       title: 'Marketing & Updates',
-      description: 'Optional updates about OyoConnect features and offers.',
+      description: 'Optional updates about DAMYRA features and offers.',
       items: [
-        { key: 'promotionalOffers', title: 'Promotional offers', description: 'Receive special offers and promotions from OyoConnect partners.' },
+        { key: 'promotionalOffers', title: 'Promotional offers', description: 'Receive special offers and promotions from DAMYRA partners.' },
         { key: 'weeklyDigest', title: 'Weekly digest', description: 'Receive a weekly summary of popular businesses and trends.' },
       ]
     },

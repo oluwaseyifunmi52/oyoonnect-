@@ -29,7 +29,7 @@ export default function HeroInline() {
     }}>
       {/* 1. the picture fills the whole box */}
       <img
-        src="/images/oyo-hero.jpg"
+        src="/images/Nigeria.jpeg"
         alt=""
         style={{
           position: "absolute",
@@ -63,9 +63,9 @@ export default function HeroInline() {
         fontFamily: "Inter, Arial, sans-serif",
         textAlign: "left"
       }}>
-        <p style={{ margin: "0 0 10px", fontSize: 12, fontWeight: 600, letterSpacing: "0.14em" }}>📍 OYO STATE, NIGERIA</p>
+        <p style={{ margin: "0 0 10px", fontSize: 12, fontWeight: 600, letterSpacing: "0.14em" }}>📍 Nigeria</p>
         <h1 style={{ margin: "0 0 10px", fontSize: 40, lineHeight: 1.1, fontWeight: 800, maxWidth: 380, fontFamily: "inherit", position: "static" }}>
-          Together for a better Oyo
+          Nigeria, Connected.
         </h1>
         <p style={{ margin: "0 0 18px", fontSize: 15, maxWidth: 400, color: "rgba(255,255,255,.92)" }}>
           Discover local services, jobs, businesses and community updates near you.
@@ -100,7 +100,7 @@ export default function HeroInline() {
             fontSize: 14,
             color: "#334155"
           }}>
-            <option>Oyo State</option>
+            <option>All Nigeria</option>
           </select>
           <button type="submit"
             style={{
@@ -120,3 +120,5 @@ export default function HeroInline() {
     </div>
   )
 }
+
+

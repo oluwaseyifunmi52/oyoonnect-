@@ -3,6 +3,12 @@ import { Link } from 'react-router-dom'
 import { ArrowLeft, CalendarDays, CircleAlert, RefreshCw, Search, Smartphone, WalletCards } from 'lucide-react'
 import { formatVtuMoney, vtuService, type VTUOrder } from '../../services/vtuService'
 import './ServicesHome.css'
+import { migrateStorageKeys } from '../../utils/storageMigration'
+
+if (typeof window !== 'undefined') migrateStorageKeys([
+  { oldKey: 'oyoconnect_vtu_backend_token', newKey: 'damyra_vtu_backend_token' },
+  { oldKey: 'oyoconnect_vtu_backend_refresh', newKey: 'damyra_vtu_backend_refresh' },
+])
 
 function statusClass(status: VTUOrder['status']) {
   if (status === 'success') return 'is-success'
@@ -23,7 +29,7 @@ export default function ServicesTransactions() {
   const loadOrders = useCallback(async () => {
     setLoading(true)
     setError(false)
-    const token = sessionStorage.getItem('oyoconnect_vtu_backend_token')
+    const token = sessionStorage.getItem('damyra_vtu_backend_token')
     setConnected(Boolean(token))
     if (!token) {
       setOrders([])

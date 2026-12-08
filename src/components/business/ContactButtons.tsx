@@ -20,7 +20,7 @@ export function ContactButtons({ business }: ContactButtonsProps) {
       <a
         href={whatsappHref(
           business.whatsapp,
-          `Hello ${business.name}, I found you on OyoConnect.`,
+          `Hello ${business.name}, I found you on DAMYRA.`,
         )}
         target="_blank"
         rel="noopener noreferrer"

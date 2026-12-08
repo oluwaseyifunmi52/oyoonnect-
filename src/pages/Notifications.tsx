@@ -167,7 +167,7 @@ export function Notifications() {
             <div className="notifications-page__header-content">
               <span className="notifications-page__eyebrow">YOUR UPDATES</span>
               <h1>Notifications</h1>
-              <p>Important updates about your account and OyoConnect activity.</p>
+              <p>Important updates about your account and DAMYRA activity.</p>
             </div>
             <div className="notifications-page__header-actions">
               <span className="notifications-page__unread-summary">
@@ -231,7 +231,7 @@ export function Notifications() {
                 <EmptyState
                   icon={<Inbox size={28} aria-hidden="true" />}
                   title="No notifications yet"
-                  description="Important updates from OyoConnect will appear here."
+                  description="Important updates from DAMYRA will appear here."
                 />
               ) : filtered.length === 0 ? (
                 <EmptyState

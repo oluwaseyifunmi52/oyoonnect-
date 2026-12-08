@@ -17,7 +17,7 @@ export function BusinessPortal() {
           </div>
           <h1 className="business-portal__title">Business Portal</h1>
           <p className="business-portal__subtitle">
-            Manage your business listing, services, reviews, and more on OyoConnect.
+            Manage your business listing, services, reviews, and more on DAMYRA.
           </p>
         </header>
 
@@ -42,7 +42,7 @@ export function BusinessPortal() {
               <UserPlus size={26} />
             </div>
             <div className="business-portal-card__body">
-              <h2 className="business-portal-card__title">New to OyoConnect?</h2>
+              <h2 className="business-portal-card__title">New to DAMYRA?</h2>
               <p className="business-portal-card__desc">
                 Register your business in a few easy steps and get discovered by customers.
               </p>

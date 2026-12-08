@@ -1,5 +1,5 @@
 & {
-    Push-Location C:\Users\USER\OneDrive\Desktop\OyoConnect
+    Push-Location $PSScriptRoot
     try {
         npx grep -n "help" src/App.tsx 2>&1 || findstr /i "help" src\App.tsx
     } finally {

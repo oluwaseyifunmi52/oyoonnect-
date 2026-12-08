@@ -40,7 +40,7 @@ function RechargePin() {
         <div className="container container--narrow">
           <ServiceUnavailable
             title="Recharge PIN Service Unavailable"
-            description="Live recharge PIN products and pricing will appear here once OyoConnect connects to a VTU service provider."
+            description="Live recharge PIN products and pricing will appear here once DAMYRA connects to a VTU service provider."
             action={
               <p className="service-state__description" style={{ marginTop: '16px', fontSize: '13px', color: 'var(--subtle)' }}>
                 This is a frontend demo. Backend integration with a VTU provider is required for live service.

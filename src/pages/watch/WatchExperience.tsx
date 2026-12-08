@@ -58,9 +58,9 @@ function TitleCollection({ title, titles, loading, error }: { title: string; tit
 
 function WatchShell() {
   return (
-    <section className="watch-shell" aria-label="OyoConnect Watch">
+    <section className="watch-shell" aria-label="DAMYRA Watch">
       <header className="watch-header">
-        <div className="watch-header__brand"><span className="watch-logo"><Clapperboard size={20} aria-hidden="true" /></span><div><p className="watch-eyebrow">OYOCONNECT</p><h1>Watch</h1></div></div>
+        <div className="watch-header__brand"><span className="watch-logo"><Clapperboard size={20} aria-hidden="true" /></span><div><p className="watch-eyebrow">DAMYRA</p><h1>Watch</h1></div></div>
         <p className="watch-header__copy">Discover. Watch. Enjoy together.</p>
       </header>
       <nav className="watch-nav" aria-label="Watch sections">
@@ -176,12 +176,12 @@ function BrowseScreen({ mode }: { mode: BrowseMode }) {
               <Link className="watch-button watch-button--primary" to="/watch/movies"><Film size={17} /> Explore movies</Link>
               <Link className="watch-button watch-button--hero-secondary" to="/watch/parties"><Users size={17} /> Watch together</Link>
             </div>
-            <p className="watch-hero__availability"><Info size={14} /> {featured ? <>Featured: <Link to={`/watch/title/movie/${featured.id}`}>{featured.title}</Link></> : 'Explore films and series from the OyoConnect catalog.'}</p>
+            <p className="watch-hero__availability"><Info size={14} /> {featured ? <>Featured: <Link to={`/watch/title/movie/${featured.id}`}>{featured.title}</Link></> : 'Explore films and series from the DAMYRA catalog.'}</p>
           </div>
           <div className="watch-hero__art" aria-hidden="true">
             <span className="watch-hero__halo" />
             <span className="watch-art-card watch-art-card--back"><span className="watch-art-card__glow" /></span>
-            <span className="watch-art-card watch-art-card--front"><Clapperboard size={48} strokeWidth={1.25} /><span>OyoConnect</span><strong>WATCH</strong><i>Stories worth sharing</i></span>
+            <span className="watch-art-card watch-art-card--front"><Clapperboard size={48} strokeWidth={1.25} /><span>DAMYRA</span><strong>WATCH</strong><i>Stories worth sharing</i></span>
             <span className="watch-hero__reel"><Film size={52} strokeWidth={1.1} /></span>
           </div>
         </section>

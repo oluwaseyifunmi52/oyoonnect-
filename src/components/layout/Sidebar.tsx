@@ -199,7 +199,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps = {}) {
             </Button>
             <div className="sidebar__footer-bg" />
             <p className="sidebar__footer-text">
-              Proudly Oyo. Built for our people.
+              Made for Nigeria. Connected, wherever you are.
             </p>
           </div>
         ) : (
@@ -225,7 +225,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps = {}) {
             <div className="sidebar__footer" style={{ marginTop: 'auto' }}>
               <div className="sidebar__footer-bg" />
               <p className="sidebar__footer-text">
-                Proudly Oyo. Built for our people.
+                Made for Nigeria. Connected, wherever you are.
               </p>
             </div>
           </>

@@ -1,7 +1,7 @@
 import { Filter, X, ChevronDown } from 'lucide-react'
 import { Select } from '../ui/Input'
 import { jobCategories } from '../../data/jobCategories'
-import { getAllLocationNames } from '../../data/locations'
+import { nigerianStates } from '../../data/nigeriaLocations'
 import { EMPLOYMENT_TYPES, EXPERIENCE_LEVELS, JOB_SORT_OPTIONS } from '../../types/jobs'
 import type { EmploymentType, ExperienceLevel, JobFilters } from '../../types/jobs'
 
@@ -26,7 +26,7 @@ export function JobFilters({
   const featured = filters.featured ?? false
   const sortBy = filters.sort ?? 'newest'
 
-  const locations = getAllLocationNames()
+  const locations = nigerianStates.map((state) => state.name === 'Federal Capital Territory' ? 'FCT (Abuja)' : state.name)
 
   return (
     <aside className="filters job-filters" aria-label="Job search filters">
@@ -70,7 +70,7 @@ export function JobFilters({
           value={location}
           onChange={(value) => onChange({ location: value || undefined })}
           options={locations.map((l) => ({ value: l, label: l }))}
-          placeholder="All Oyo State"
+          placeholder="All Nigeria"
         />
       </div>
 

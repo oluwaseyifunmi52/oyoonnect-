@@ -63,7 +63,7 @@ function AdminLogin() {
             <SectionHeading
               eyebrow="Admin"
               title="Admin Login"
-              subtitle="This portal is for authorized OyoConnect administrators only."
+              subtitle="This portal is for authorized DAMYRA administrators only."
             />
           </div>
 
@@ -92,7 +92,7 @@ function AdminLogin() {
               id="adminEmail"
               name="email"
               type="email"
-              placeholder="admin@oyoconnect.ng"
+              placeholder="admin@DAMYRA.ng"
               required
               value={email}
               onChange={(event) => {

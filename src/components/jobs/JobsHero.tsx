@@ -8,7 +8,7 @@ export function JobsHero() {
         </h1>
         <p className="jobs-hero__subtitle">
           Discover jobs, internships, apprenticeships and local opportunities across
-          Oyo State.
+          Nigeria.
         </p>
       </div>
     </section>

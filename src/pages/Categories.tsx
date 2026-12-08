@@ -69,7 +69,7 @@ export function Categories() {
         <SectionHeading
           eyebrow="Browse by category"
           title="All categories"
-          subtitle="Explore all business categories on OyoConnect. From auto repair and catering to healthcare — find trusted businesses and essential services across Oyo State."
+          subtitle="Explore all business categories on DAMYRA. From auto repair and catering to healthcare — find trusted businesses and essential services across Nigeria."
         />
         <div className="category-grid">
           {categories.map((category) => {

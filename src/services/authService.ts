@@ -3,9 +3,14 @@ import { backendAuthRepository } from './auth/backendAuthRepository'
 import type { AuthRepository } from './auth/types'
 import type { AuthUser, LoginCredentials, RegisterData, Capability } from './auth/types'
 import { AuthError } from './auth/types'
+import { migrateStorageKeys } from '../utils/storageMigration'
 
-export const AUTH_STORAGE_KEY = 'oyoconnect_auth'
-export const USER_STORAGE_KEY = 'oyoconnect_user'
+export const AUTH_STORAGE_KEY = 'damyra_auth'
+export const USER_STORAGE_KEY = 'damyra_user'
+if (typeof window !== 'undefined') migrateStorageKeys([
+  { oldKey: 'oyoconnect_auth', newKey: AUTH_STORAGE_KEY },
+  { oldKey: 'oyoconnect_user', newKey: USER_STORAGE_KEY },
+])
 export const AUTH_PROVIDER = import.meta.env.VITE_AUTH_PROVIDER === 'dev' ? 'dev' : 'backend'
 
 export type { AuthUser, Capability, LoginCredentials, RegisterData }
@@ -79,6 +84,10 @@ class AuthService {
 
   async forgotPassword(data: { email: string }): Promise<{ success: boolean; message: string }> {
     return this.repository.forgotPassword(data)
+  }
+
+  async resetPassword(data: { token: string; password: string; confirmPassword: string }): Promise<{ success: boolean; message: string }> {
+    return this.repository.resetPassword(data)
   }
 }
 

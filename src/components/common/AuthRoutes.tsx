@@ -51,16 +51,11 @@ export function OwnerRoute({ children }: { children: React.ReactNode }) {
 }
 
 export function AdminRoute({ children }: { children: React.ReactNode }) {
-  const { user, initializing, loading, isAuthenticated, isAdmin, isAuthBypassed } = useAuth()
+  const { user, initializing, loading, isAuthenticated, isAdmin } = useAuth()
   const location = useLocation()
 
   if (initializing || loading) {
     return <AuthLoadingSkeleton />
-  }
-
-  // If auth is bypassed, allow access
-  if (isAuthBypassed) {
-    return <>{children}</>
   }
 
   if (!isAuthenticated) {

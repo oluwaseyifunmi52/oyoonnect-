@@ -3,7 +3,7 @@ import type { Job } from '../types/jobs'
 import type { SupportRequest } from '../types/help'
 import type { Category } from '../types/business'
 
-export interface DailyOyoJob {
+export interface DailyCommunityJob {
   id: string
   title: string
   category: string
@@ -14,7 +14,7 @@ export interface DailyOyoJob {
   featured: boolean
 }
 
-export interface DailyOyoBusiness {
+export interface DailyCommunityBusiness {
   id: string
   name: string
   category: string
@@ -24,7 +24,7 @@ export interface DailyOyoBusiness {
   featured: boolean
 }
 
-export interface DailyOyoHelpRequest {
+export interface DailyCommunityHelpRequest {
   id: string
   title: string
   category: string
@@ -34,7 +34,7 @@ export interface DailyOyoHelpRequest {
   status: string
 }
 
-export interface DailyOyoCommunityReport {
+export interface DailyCommunityCommunityReport {
   id: string
   title: string
   category: string
@@ -42,20 +42,20 @@ export interface DailyOyoCommunityReport {
   verified: boolean
 }
 
-export interface DailyOyoSummary {
-  newJobs: DailyOyoJob[]
-  newBusinesses: DailyOyoBusiness[]
-  newHelpRequests: DailyOyoHelpRequest[]
-  newCommunityReports: DailyOyoCommunityReport[]
+export interface DailyCommunitySummary {
+  newJobs: DailyCommunityJob[]
+  newBusinesses: DailyCommunityBusiness[]
+  newHelpRequests: DailyCommunityHelpRequest[]
+  newCommunityReports: DailyCommunityCommunityReport[]
 }
 
-export interface AskOyoQuery {
+export interface CommunitySearchQuery {
   query?: string
   category?: string
   location?: string
 }
 
-export interface AskOyoResult {
+export interface CommunitySearchResult {
   businesses: Business[]
   jobs: Job[]
   helpRequests: SupportRequest[]

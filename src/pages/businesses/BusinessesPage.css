@@ -44,7 +44,7 @@
   color: #fff;
   background:
     linear-gradient(90deg, rgba(2, 44, 34, 0.98) 0%, rgba(3, 58, 43, 0.88) 43%, rgba(4, 48, 38, 0.12) 100%),
-    url('/images/oyo-hero.jpg') right 42% / cover no-repeat;
+    url('/images/Nigeria.jpeg') right 42% / cover no-repeat;
   box-shadow: 0 12px 30px rgba(9, 48, 34, 0.12);
 }
 
@@ -868,3 +868,4 @@
 [data-theme="dark"] .biz-dir-state--error strong {
   color: #ff8a7a;
 }
+

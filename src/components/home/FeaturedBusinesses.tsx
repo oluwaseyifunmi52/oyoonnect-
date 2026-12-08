@@ -49,7 +49,7 @@ export function FeaturedBusinesses() {
             </div>
             <h3 className="empty-state__title">Be one of our first featured businesses</h3>
             <p className="empty-state__description">
-              Get your business in front of thousands of customers across Oyo State.
+              Get your business in front of thousands of customers across Nigeria.
               List your business today and unlock the featured spotlight.
             </p>
             <div className="empty-state__action">

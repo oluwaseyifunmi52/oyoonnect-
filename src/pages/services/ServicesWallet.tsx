@@ -26,7 +26,7 @@ export default function ServicesWallet() {
   const loadWallet = useCallback(async () => {
     setLoading(true)
     setError(false)
-    const token = sessionStorage.getItem('oyoconnect_vtu_backend_token')
+    const token = sessionStorage.getItem('DAMYRA_vtu_backend_token')
     setConnected(Boolean(token))
     if (!token) {
       setBalance(null)
@@ -79,7 +79,7 @@ export default function ServicesWallet() {
         <div>
           <span className="services-home__eyebrow">Account</span>
           <h1>Wallet</h1>
-          <p>See the balance and service orders returned by your connected OyoConnect account.</p>
+          <p>See the balance and service orders returned by your connected DAMYRA account.</p>
         </div>
         <button type="button" onClick={() => void loadWallet()} disabled={loading}>
           <RefreshCw size={16} className={loading ? 'is-spinning' : ''} /> Refresh
@@ -159,7 +159,7 @@ export default function ServicesWallet() {
                 </button>
                 {expandedReference === order.reference && (
                   <dl className="services-wallet__order-details">
-                    <div><dt>Payment method</dt><dd>{order.paymentMethod === 'paystack' ? 'Card / Paystack' : 'OyoConnect wallet'}</dd></div>
+                    <div><dt>Payment method</dt><dd>{order.paymentMethod === 'paystack' ? 'Card / Paystack' : 'DAMYRA wallet'}</dd></div>
                     <div><dt>Payment status</dt><dd>{order.paymentStatus}</dd></div>
                     {order.dataAmount && <div><dt>Data amount</dt><dd>{order.dataAmount}</dd></div>}
                     {order.validity && <div><dt>Validity</dt><dd>{order.validity}</dd></div>}

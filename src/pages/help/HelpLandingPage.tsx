@@ -137,10 +137,10 @@ export function HelpLandingPage() {
               <span>Requests reviewed before publication</span>
             </div>
 
-            <h1 className="help-hero__title">OyoConnect Help</h1>
+            <h1 className="help-hero__title">DAMYRA Help</h1>
 
             <p className="help-hero__description">
-              Connect with verified people in need across Oyo State and make a direct difference.
+              Connect with verified people in need across Nigeria and make a direct difference.
             </p>
 
             <div className="help-hero__actions">

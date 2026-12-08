@@ -1,6 +1,6 @@
 import type { ChangeEvent } from 'react'
 import { MapPin } from 'lucide-react'
-import { locations } from '../../data/locations'
+import { nigerianStates } from '../../data/nigeriaLocations'
 
 
 
@@ -43,9 +43,9 @@ export function LocationSelector({
       >
         <option value="">{placeholder}</option>
 
-        {locations.map((location) => (
+        {nigerianStates.map((location) => (
           <option key={location.id} value={location.name}>
-            {location.name}
+            {location.name === 'Federal Capital Territory' ? 'FCT (Abuja)' : location.name}
           </option>
         ))}
       </select>

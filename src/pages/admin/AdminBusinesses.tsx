@@ -42,7 +42,7 @@ export function AdminBusinesses() {
     <section className="admin-section" aria-labelledby="admin-businesses-title">
       <AdminPageHeader
         title="Businesses"
-        subtitle="Review and manage businesses registered on OyoConnect."
+        subtitle="Review and manage businesses registered on DAMYRA."
         icon={<Building2 size={20} />}
       />
 

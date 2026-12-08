@@ -1,4 +1,10 @@
 const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, '')
+import { migrateStorageKeys } from '../utils/storageMigration'
+
+if (typeof window !== 'undefined') migrateStorageKeys([
+  { oldKey: 'oyoconnect_vtu_backend_token', newKey: 'damyra_vtu_backend_token' },
+  { oldKey: 'oyoconnect_vtu_backend_refresh', newKey: 'damyra_vtu_backend_refresh' },
+])
 
 export type VTUNetwork = { id: string; name: string; code: string; logo?: string; color?: string }
 export type VTUPlan = { id: string; networkId: string; serviceId: string; value: string; name: string; dataAmount: string; validity: string; priceKobo: number; type: string }
@@ -10,16 +16,16 @@ async function request<T>(endpoint: string, token?: string, init: RequestInit = 
     ...init,
     headers: { 'Content-Type': 'application/json', ...(bearer ? { Authorization: `Bearer ${bearer}` } : {}), ...init.headers },
   })
-  const activeToken = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('oyoconnect_vtu_backend_token') || token : token
+  const activeToken = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('damyra_vtu_backend_token') || token : token
   let response = await send(activeToken)
   if (response.status === 401 && activeToken && typeof sessionStorage !== 'undefined') {
-    const refreshToken = sessionStorage.getItem('oyoconnect_vtu_backend_refresh')
+    const refreshToken = sessionStorage.getItem('damyra_vtu_backend_refresh')
     if (refreshToken) {
       const refresh = await fetch(`${API_BASE}/auth/refresh`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ refreshToken }) })
       const refreshed = await refresh.json().catch(() => ({}))
       if (refresh.ok && refreshed.accessToken && refreshed.refreshToken) {
-        sessionStorage.setItem('oyoconnect_vtu_backend_token', refreshed.accessToken)
-        sessionStorage.setItem('oyoconnect_vtu_backend_refresh', refreshed.refreshToken)
+        sessionStorage.setItem('damyra_vtu_backend_token', refreshed.accessToken)
+        sessionStorage.setItem('damyra_vtu_backend_refresh', refreshed.refreshToken)
         response = await send(refreshed.accessToken)
       }
     }

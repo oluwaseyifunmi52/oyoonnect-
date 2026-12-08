@@ -23,7 +23,7 @@ export function BusinessHeader({ business }: BusinessHeaderProps) {
         <span className="profile-header__dot" aria-hidden="true" />
         <p className="profile-header__location">
           <MapPin size={16} aria-hidden="true" />
-          {business.location}, Oyo State
+          {business.location}{business.state ? `, ${business.state}` : ''}
         </p>
       </div>
 

@@ -98,7 +98,7 @@ export const emptyBusinessFormData: BusinessFormData = {
 
   category: '',
 
-  state: 'Oyo',
+  state: '',
   lga: '',
   town: '',
   area: '',
@@ -232,7 +232,7 @@ export interface Review {
   status?: ReviewStatus
 }
 
-/** Optional capabilities a single OyoConnect account may have (one account, many capabilities). */
+/** Optional capabilities a single DAMYRA account may have (one account, many capabilities). */
 import type { Capability } from '@app-types/common'
 
 export type { Capability }

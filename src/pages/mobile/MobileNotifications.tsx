@@ -70,11 +70,7 @@ export function MobileNotifications() {
         </div>
 
         <div className="mobile-header__center">
-          <img
-            src="/logo-oyo-connect.svg"
-            alt="OyoConnect"
-            className="mobile-header__logo"
-          />
+          <span className="mobile-header__logo" aria-label="DAMYRA">DAMYRA</span>
         </div>
 
         <div className="mobile-header__right">

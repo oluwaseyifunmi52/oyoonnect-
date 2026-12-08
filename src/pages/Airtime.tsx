@@ -40,7 +40,7 @@ function Airtime() {
         <div className="container container--narrow">
           <ServiceUnavailable
             title="Airtime Service Unavailable"
-            description="Live airtime service will appear here once OyoConnect connects to a VTU service provider."
+            description="Live airtime service will appear here once DAMYRA connects to a VTU service provider."
             action={
               <p className="service-state__description" style={{ marginTop: '16px', fontSize: '13px', color: 'var(--subtle)' }}>
                 This is a frontend demo. Backend integration with a VTU provider is required for live service.

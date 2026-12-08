@@ -1,4 +1,4 @@
-.oyo-hero {
+ .damyra-hero {
   position: relative;
   width: 100%;
   min-height: 290px;
@@ -14,7 +14,7 @@
       rgba(6, 78, 59, 0.35) 62%,
       rgba(6, 78, 59, 0) 100%
     ),
-    url('/images/oyo-state-hero.png');
+    url('/images/Nigeria.jpeg');
   background-size: cover;
   background-position: right center;
   background-repeat: no-repeat;
@@ -24,11 +24,11 @@
   font-family: Inter, system-ui, sans-serif;
 }
 
-.oyo-hero * {
+ .damyra-hero * {
   box-sizing: border-box;
 }
 
-.oyo-hero__content {
+ .damyra-hero__content {
   position: relative;
   z-index: 2;
   padding: 32px;
@@ -36,7 +36,7 @@
   width: 100%;
 }
 
-.oyo-hero__eyebrow {
+ .damyra-hero__eyebrow {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -46,12 +46,12 @@
   margin: 0 0 12px;
 }
 
-.oyo-hero__eyebrow svg {
+ .damyra-hero__eyebrow svg {
   width: 14px;
   height: 14px;
 }
 
-.oyo-hero__title {
+ .damyra-hero__title {
   font-size: 40px;
   line-height: 1.1;
   font-weight: 800;
@@ -59,7 +59,7 @@
   max-width: 380px;
 }
 
-.oyo-hero__text {
+ .damyra-hero__text {
   font-size: 15px;
   line-height: 1.5;
   margin: 0 0 20px;
@@ -67,7 +67,7 @@
   color: rgba(255, 255, 255, 0.92);
 }
 
-.oyo-hero__search {
+ .damyra-hero__search {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -78,14 +78,14 @@
   max-width: 560px;
 }
 
-.oyo-hero__search > svg {
+ .damyra-hero__search > svg {
   width: 18px;
   height: 18px;
   color: #64748b;
   flex: none;
 }
 
-.oyo-hero__search input {
+ .damyra-hero__search input {
   flex: 1;
   min-width: 0;
   border: 0;
@@ -96,7 +96,7 @@
   padding: 10px 4px;
 }
 
-.oyo-hero__search select {
+ .damyra-hero__search select {
   border: 0;
   outline: 0;
   background: transparent;
@@ -106,7 +106,7 @@
   cursor: pointer;
 }
 
-.oyo-hero__search button {
+ .damyra-hero__search button {
   border: 0;
   cursor: pointer;
   background: #064e3b;
@@ -117,12 +117,12 @@
   border-radius: 999px;
 }
 
-.oyo-hero__search button:hover {
+ .damyra-hero__search button:hover {
   background: #022c22;
 }
 
 @media (max-width: 640px) {
-  .oyo-hero {
+   .damyra-hero {
     min-height: 360px;
     background-image:
       linear-gradient(
@@ -130,18 +130,20 @@
         rgba(2, 44, 34, 0.92) 0%,
         rgba(6, 78, 59, 0.75) 100%
       ),
-      url('/images/oyo-state-hero.png');
+      url('/images/Nigeria.jpeg');
   }
 
-  .oyo-hero__content {
+   .damyra-hero__content {
     padding: 24px 18px;
   }
 
-  .oyo-hero__title {
+   .damyra-hero__title {
     font-size: 30px;
   }
 
-  .oyo-hero__search select {
+   .damyra-hero__search select {
     display: none;
   }
 }
+
+

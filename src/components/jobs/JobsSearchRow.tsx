@@ -1,5 +1,5 @@
 import { Search, MapPin } from 'lucide-react'
-import { getAllLocationNames } from '../../data/locations'
+import { nigerianStates } from '../../data/nigeriaLocations'
 
 interface JobsSearchRowProps {
   query: string
@@ -9,8 +9,8 @@ interface JobsSearchRowProps {
 }
 
 const LOCATION_OPTIONS = [
-  { value: '', label: 'All Oyo State' },
-  ...getAllLocationNames().map((name) => ({ value: name, label: name })),
+  { value: '', label: 'All Nigeria' },
+  ...nigerianStates.map((state) => ({ value: state.name, label: state.name === 'Federal Capital Territory' ? 'FCT (Abuja)' : state.name })),
 ]
 
 export function JobsSearchRow({

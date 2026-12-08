@@ -109,7 +109,7 @@ export function PostJob() {
         <SectionHeading
           eyebrow="Hire Talent"
           title="Post a Job"
-          subtitle="Find the right candidate for your team. Free to post, reaches thousands of job seekers across Oyo State."
+          subtitle="Find the right candidate for your team. Free to post, reaches thousands of job seekers across Nigeria."
           align="left"
         />
       </div>
@@ -175,7 +175,7 @@ export function PostJob() {
                 <h3>Quick Summary</h3>
               </div>
               <p className="form-preview-text">
-                Your job post will appear on the Jobs page and in search results across Oyo State. After submission, it enters a 1-2 day review before going live.
+                Your job post will appear on the Jobs page and in search results across Nigeria. After submission, it enters a 1-2 day review before going live.
               </p>
               <div className="form-preview-stats">
                 <div className="form-preview-stat">

@@ -8,7 +8,7 @@ import { authService, AUTH_PROVIDER } from '../services/authService'
 import { Logo } from '../components/layout/Logo'
 import './Login.css'
 
-const DEV_RECOVERY_MESSAGE = "Password recovery will be available when OyoConnect's backend authentication system is connected."
+const DEV_RECOVERY_MESSAGE = "Password recovery will be available when DAMYRA's backend authentication system is connected."
 
 type ForgotPasswordStep = 'request' | 'success'
 
@@ -71,15 +71,15 @@ function ForgotPassword() {
       <div className="login-page__hero" aria-hidden="true">
         <div className="login-page__hero-gradient" />
         <img
-          src="/images/oyo-hero.jpg"
+          src="/images/Nigeria.jpeg"
           alt=""
           className="login-page__hero-image"
           loading="eager"
         />
         <div className="login-page__hero-content">
           <Logo subtitle />
-          <p className="login-page__eyebrow">OYO STATE, NIGERIA</p>
-          <h1 className="login-page__hero-title">Together for a better Oyo</h1>
+          <p className="login-page__eyebrow">Nigeria</p>
+          <h1 className="login-page__hero-title">Nigeria, Connected.</h1>
           <p className="login-page__hero-description">
             One platform to find services, hire talent, grow your business,
             and connect with your community across all 33 LGAs.
@@ -176,3 +176,5 @@ function ForgotPassword() {
 }
 
 export default ForgotPassword
+
+

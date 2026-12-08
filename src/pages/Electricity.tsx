@@ -40,7 +40,7 @@ function Electricity() {
         <div className="container container--narrow">
           <ServiceUnavailable
             title="Electricity Service Unavailable"
-            description="Live electricity providers and bill payment will appear here once OyoConnect connects to a VTU service provider."
+            description="Live electricity providers and bill payment will appear here once DAMYRA connects to a VTU service provider."
             action={
               <p className="service-state__description" style={{ marginTop: '16px', fontSize: '13px', color: 'var(--subtle)' }}>
                 This is a frontend demo. Backend integration with a VTU provider is required for live service.

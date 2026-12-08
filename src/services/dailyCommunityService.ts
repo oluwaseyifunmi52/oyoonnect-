@@ -6,7 +6,7 @@ import { jobService } from './jobService'
 import { helpService } from './helpService'
 import { communityReportsService } from './communityReportsService'
 
-export interface DailyOyoJob {
+export interface DailyCommunityJob {
   id: string
   title: string
   category: string
@@ -17,7 +17,7 @@ export interface DailyOyoJob {
   featured: boolean
 }
 
-export interface DailyOyoBusiness {
+export interface DailyCommunityBusiness {
   id: string
   name: string
   category: string
@@ -27,7 +27,7 @@ export interface DailyOyoBusiness {
   featured: boolean
 }
 
-export interface DailyOyoHelpRequest {
+export interface DailyCommunityHelpRequest {
   id: string
   title: string
   category: string
@@ -37,7 +37,7 @@ export interface DailyOyoHelpRequest {
   status: string
 }
 
-export interface DailyOyoCommunityReport {
+export interface DailyCommunityCommunityReport {
   id: string
   title: string
   category: string
@@ -45,21 +45,21 @@ export interface DailyOyoCommunityReport {
   verified: boolean
 }
 
-export interface DailyOyoSummary {
-  newJobs: DailyOyoJob[]
-  newBusinesses: DailyOyoBusiness[]
-  newHelpRequests: DailyOyoHelpRequest[]
-  newCommunityReports: DailyOyoCommunityReport[]
+export interface DailyCommunitySummary {
+  newJobs: DailyCommunityJob[]
+  newBusinesses: DailyCommunityBusiness[]
+  newHelpRequests: DailyCommunityHelpRequest[]
+  newCommunityReports: DailyCommunityCommunityReport[]
 }
 
-export const DAILY_OYO_EMPTY_STATES = {
+export const DAILY_COMMUNITY_EMPTY_STATES = {
   noJobs: 'No new jobs in your selected area yet.',
   noBusinesses: 'No new businesses in your selected area yet.',
   noHelpRequests: 'No new support requests at this time.',
   noCommunityReports: 'No local alerts at this time.',
 }
 
-export async function fetchDailyOyo(): Promise<DailyOyoSummary> {
+export async function fetchDailyCommunity(): Promise<DailyCommunitySummary> {
   const [
     featuredBusinesses,
     activeJobs,
@@ -72,10 +72,10 @@ export async function fetchDailyOyo(): Promise<DailyOyoSummary> {
     communityReportsService.getRecent(5),
   ])
 
-  const newJobs: DailyOyoJob[] = activeJobs
+  const newJobs: DailyCommunityJob[] = activeJobs
     .filter((j) => j.status === 'active')
     .slice(0, 5)
-    .map((j): DailyOyoJob => ({
+    .map((j): DailyCommunityJob => ({
       id: j.id,
       title: j.title,
       category: j.category,
@@ -94,9 +94,9 @@ export async function fetchDailyOyo(): Promise<DailyOyoSummary> {
       featured: j.featured,
     }))
 
-  const newBusinesses: DailyOyoBusiness[] = featuredBusinesses
+  const newBusinesses: DailyCommunityBusiness[] = featuredBusinesses
     .slice(0, 5)
-    .map((b): DailyOyoBusiness => ({
+    .map((b): DailyCommunityBusiness => ({
       id: b.id,
       name: b.name,
       category: b.category,
@@ -112,10 +112,10 @@ export async function fetchDailyOyo(): Promise<DailyOyoSummary> {
       featured: b.featured || false,
     }))
 
-  const newHelpRequests: DailyOyoHelpRequest[] = recentHelpRequests
+  const newHelpRequests: DailyCommunityHelpRequest[] = recentHelpRequests
     .filter((r) => r.status === 'pending_review' || r.status === 'active')
     .slice(0, 5)
-    .map((r): DailyOyoHelpRequest => ({
+    .map((r): DailyCommunityHelpRequest => ({
       id: r.id,
       title: r.title,
       category: r.category,
@@ -125,9 +125,9 @@ export async function fetchDailyOyo(): Promise<DailyOyoSummary> {
       status: r.status,
     }))
 
-  const newCommunityReports: DailyOyoCommunityReport[] = recentCommunityReports
+  const newCommunityReports: DailyCommunityCommunityReport[] = recentCommunityReports
     .slice(0, 5)
-    .map((r): DailyOyoCommunityReport => ({
+    .map((r): DailyCommunityCommunityReport => ({
       id: r.id,
       title: r.title,
       category: r.category,

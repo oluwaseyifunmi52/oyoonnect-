@@ -1,5 +1,5 @@
 & {
-    Push-Location C:\Users\USER\OneDrive\Desktop\OyoConnect
+    Push-Location $PSScriptRoot
     try {
         Write-Output "=== NAVIGATION VERIFICATION ==="
         Write-Output ""

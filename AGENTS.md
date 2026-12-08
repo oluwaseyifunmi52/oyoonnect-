@@ -1,4 +1,4 @@
-# OyoConnect redesign rules
+# DAMYRA redesign rules
 
 ## Never do
 - Never change API calls, hooks, auth, roles, permissions, validation, error handling, real-time or polling logic, or redirects.
@@ -8,13 +8,13 @@
 - Never merge, remove or rename a route. Never fork a page shared by several roles; render it inside each role's own layout.
 - Never use sample data from design pictures. Never invent numbers, statuses, response times or payment provider names. Show only fields that exist in the real data. Hide sections that have no real data.
 - Never store, log or print credentials. Never sign in with my real account. Never submit real test data (jobs, businesses, reports, requests, payments); check validation and error states instead.
-- If public/images/oyo-hero.jpg is missing, tell me. Do not use another image.
+- If public/images/damyra-hero.jpg is missing, tell me. Do not use another image.
 
 ## Design
 - Page background #f3f6f4. Fixed forest-green sidebar (~250px), current page highlighted. White top bar: global search, notification bell with unread badge, user menu. Content sits beside the sidebar, never under it.
 - Keep each role's existing sidebar items and order. Add none, remove none. Keep logout and switch-account actions. Provider order: Dashboard, My Profile, My Services, Service Requests, Work Opportunities.
 - Cards: white, rounded-2xl, soft shadow. Primary button: #064e3b with white text. Secondary: outline. Small coloured tags. Right column ~300px on desktop, drops below the content on small screens.
-- Hero (only where a page has one): rounded banner with /images/oyo-hero.jpg, dark-green gradient on the left, and the eyebrow, heading, description and white pill search bar INSIDE it over the photo, in one position:relative container.
+- Hero (only where a page has one): rounded banner with /images/damyra-hero.jpg, dark-green gradient on the left, and the eyebrow, heading, description and white pill search bar INSIDE it over the photo, in one position:relative container.
 - Forms: labels above inputs, rounded-xl inputs at least 44px tall, green focus ring, inline errors under fields, grouped in cards, primary Submit and outline Cancel, loading state on submit.
 - Size every icon explicitly. Add loading skeletons, empty states and error states. Contrast at least 4.5:1. Visible focus states.
 

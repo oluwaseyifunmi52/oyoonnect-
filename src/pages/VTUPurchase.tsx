@@ -2,12 +2,13 @@ import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 're
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, CheckCircle2, CircleAlert, CreditCard, Eye, EyeOff, LoaderCircle, ShieldCheck, Smartphone, Wifi, X } from 'lucide-react'
 import { formatVtuMoney, VTUNetwork, VTUOrder, VTUPlan, VTUPricing, vtuService } from '../services/vtuService'
+import { parseTrustedCheckoutUrl } from '../utils/checkoutUrl'
 import './VTUPurchase.css'
 import './services/ServicesHome.css'
 
 type Product = 'airtime' | 'data'
-const TOKEN_KEY = 'oyoconnect_vtu_backend_token'
-const REFRESH_KEY = 'oyoconnect_vtu_backend_refresh'
+const TOKEN_KEY = 'DAMYRA_vtu_backend_token'
+const REFRESH_KEY = 'DAMYRA_vtu_backend_refresh'
 
 function getIdempotencyKey() {
   return `vtu_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 15)}`
@@ -138,14 +139,14 @@ export default function VTUPurchase({ type }: { type: Product }) {
       sessionStorage.setItem(TOKEN_KEY, result.accessToken)
       sessionStorage.setItem(REFRESH_KEY, result.refreshToken)
       setToken(result.accessToken); setPassword(''); setPasswordVisible(false)
-      setNotice('Connected to the shared OyoConnect account for this browser tab.')
+      setNotice('Connected to the shared DAMYRA account for this browser tab.')
     } catch (e) { setError(e instanceof Error ? e.message : 'Account sign-in failed.') }
     finally { setBusy(false) }
   }
 
   const purchase = (event: FormEvent) => {
     event.preventDefault(); setError(''); setNotice('')
-    if (!token) { setError('Connect your OyoConnect account before you purchase.'); return }
+    if (!token) { setError('Connect your DAMYRA account before you purchase.'); return }
     if (!/^0\d{10}$/.test(phone.replace(/[\s-]/g, ''))) { setError('Enter a valid 11-digit Nigerian phone number.'); return }
     if (type === 'airtime' && (!Number.isInteger(Number(amount)) || Number(amount) < 100 || Number(amount) > 100000)) { setError('Enter an airtime amount from ₦100 to ₦100,000.'); return }
     if (type === 'data' && !selectedPlan) { setError('Choose a data plan.'); return }
@@ -158,8 +159,15 @@ export default function VTUPurchase({ type }: { type: Product }) {
     try {
       const order = await vtuService.purchase(token, { type, networkId, phoneNumber: phone.replace(/[\s-]/g, ''), paymentMethod: method, amountNaira: type === 'airtime' ? Number(amount) : undefined, planId: type === 'data' ? planId : undefined, idempotencyKey: getIdempotencyKey() })
       if (order.paymentUrl) {
+        const checkoutUrl = parseTrustedCheckoutUrl(order.paymentUrl)
+
+        if (!checkoutUrl) {
+          setError('We could not verify the payment checkout link. Please try again or contact support.')
+          return
+        }
+
         sessionStorage.setItem(TOKEN_KEY, token)
-        window.location.assign(order.paymentUrl)
+        window.location.assign(checkoutUrl.toString())
         return
       }
       setNotice(`${order.status === 'success' ? 'Purchase complete' : `Purchase ${order.status}`} · Reference ${order.reference}`)
@@ -189,8 +197,8 @@ export default function VTUPurchase({ type }: { type: Product }) {
       {!token ? (
         <section className="services-purchase__account services-purchase__account--connect">
           <div>
-            <h2>Connect your OyoConnect account</h2>
-            <p>Purchases use the existing OyoConnect account and wallet. Your password is sent to the OyoConnect API and is not saved in the browser.</p>
+            <h2>Connect your DAMYRA account</h2>
+            <p>Purchases use the existing DAMYRA account and wallet. Your password is sent to the DAMYRA API and is not saved in the browser.</p>
           </div>
           <form onSubmit={connectAccount}>
             <label htmlFor="vtu-email">Email address</label>
@@ -273,7 +281,7 @@ export default function VTUPurchase({ type }: { type: Product }) {
             <div className="services-purchase__field services-purchase__field--wide">
               <label htmlFor="vtu-payment">Payment method</label>
               <select id="vtu-payment" value={method} onChange={e => setMethod(e.target.value as 'wallet' | 'paystack')}>
-                <option value="wallet">OyoConnect wallet</option>
+                <option value="wallet">DAMYRA wallet</option>
                 <option value="paystack">Card / Paystack</option>
               </select>
             </div>
@@ -310,7 +318,7 @@ export default function VTUPurchase({ type }: { type: Product }) {
               <div><dt>Network</dt><dd>{selectedNetwork?.name || '—'}</dd></div>
               <div><dt>Phone number</dt><dd>{phone.replace(/[\s-]/g, '') || '—'}</dd></div>
               {type === 'data' && <div><dt>Plan</dt><dd>{selectedPlan?.name || '—'}{selectedPlan?.validity ? ` · ${selectedPlan.validity}` : ''}</dd></div>}
-              <div><dt>Payment method</dt><dd>{method === 'wallet' ? 'OyoConnect wallet' : 'Card / Paystack'}</dd></div>
+              <div><dt>Payment method</dt><dd>{method === 'wallet' ? 'DAMYRA wallet' : 'Card / Paystack'}</dd></div>
               <div className="is-total"><dt>Total payable</dt><dd>{amountKobo ? formatVtuMoney(amountKobo + pricing.customerFeeKobo) : '—'}</dd></div>
             </dl>
             <div className="services-purchase__modal-actions">

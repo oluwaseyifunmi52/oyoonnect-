@@ -190,7 +190,7 @@ export function HelpRequestsPage() {
             <span className="help-requests-page__eyebrow">Community Support</span>
             <h1 className="help-requests-page__title">Support Requests</h1>
             <p className="help-requests-page__subtitle">
-              Discover verified requests from people and families in Oyo State who need a helping hand. Every contribution, no matter how small, can make a difference.
+              Discover verified requests from people and families in Nigeria who need a helping hand. Every contribution, no matter how small, can make a difference.
             </p>
           </div>
           <ButtonLink to="/community/help/request" variant="primary" size="lg" className="help-requests-page__request-button">
@@ -205,11 +205,11 @@ export function HelpRequestsPage() {
           </div>
           <div className="help-requests-page__impact-item">
             <span className="help-requests-page__impact-icon"><WalletCards size={20} aria-hidden="true" /></span>
-            <div><h2>Transparent Support</h2><p>Only contribute through official OyoConnect payment options when available.</p></div>
+            <div><h2>Transparent Support</h2><p>Only contribute through official DAMYRA payment options when available.</p></div>
           </div>
           <div className="help-requests-page__impact-item">
             <span className="help-requests-page__impact-icon"><HandHeart size={20} aria-hidden="true" /></span>
-            <div><h2>Stronger Communities</h2><p>Help individuals, families and small businesses across Oyo State.</p></div>
+            <div><h2>Stronger Communities</h2><p>Help individuals, families and small businesses across Nigeria.</p></div>
           </div>
         </section>
 

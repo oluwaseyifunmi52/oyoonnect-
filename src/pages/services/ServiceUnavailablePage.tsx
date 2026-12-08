@@ -12,7 +12,7 @@ export default function ServiceUnavailablePage({ feature, description }: Service
     <main className="service-unavailable">
       <section className="service-unavailable__card" aria-labelledby="service-unavailable-title">
         <span className="service-unavailable__icon"><Construction size={26} aria-hidden="true" /></span>
-        <span className="service-unavailable__eyebrow">OyoConnect Services</span>
+        <span className="service-unavailable__eyebrow">DAMYRA Services</span>
         <h1 id="service-unavailable-title">{feature}</h1>
         <p>{description}</p>
 

@@ -1,5 +1,6 @@
 import type { AuthRepository, AuthUser, LoginCredentials, RegisterData, Capability } from './types'
 import { AuthError, AUTH_MESSAGES } from './types'
+import { migrateStorageKeys } from '../../utils/storageMigration'
 import {
   normalizeEmail,
   normalizePhone,
@@ -8,9 +9,15 @@ import {
   validatePassword,
 } from './validation'
 
-export const DEV_USERS_STORAGE_KEY = 'oyoconnect_users'
-export const DEV_USER_STORAGE_KEY = 'oyoconnect_user'
-export const DEV_SESSION_STORAGE_KEY = 'oyoconnect_auth'
+export const DEV_USERS_STORAGE_KEY = 'damyra_users'
+export const DEV_USER_STORAGE_KEY = 'damyra_user'
+export const DEV_SESSION_STORAGE_KEY = 'damyra_auth'
+if (typeof window !== 'undefined') migrateStorageKeys([
+  { oldKey: 'oyoconnect_users', newKey: DEV_USERS_STORAGE_KEY },
+  { oldKey: 'oyoconnect_user', newKey: DEV_USER_STORAGE_KEY },
+  { oldKey: 'oyoconnect_auth', newKey: DEV_SESSION_STORAGE_KEY },
+  { oldKey: 'oyoconnect_businesses', newKey: 'damyra_businesses' },
+], [localStorage])
 
 const DEFAULT_CAPABILITIES: Capability[] = ['user']
 
@@ -342,7 +349,7 @@ export class DevAuthRepository implements AuthRepository {
     void data
     return {
       success: false,
-      message: "Password recovery will be available when OyoConnect's backend authentication system is connected.",
+      message: "Password recovery will be available when DAMYRA's backend authentication system is connected.",
     }
   }
 
@@ -350,7 +357,7 @@ export class DevAuthRepository implements AuthRepository {
     void data
     return {
       success: false,
-      message: "Password recovery will be available when OyoConnect's backend authentication system is connected.",
+      message: "Password recovery will be available when DAMYRA's backend authentication system is connected.",
     }
   }
 
@@ -362,7 +369,7 @@ export class DevAuthRepository implements AuthRepository {
     const user = readSessionUser()
     if (!user) return false
     if (user.role === 'admin') return true
-    const businesses = getStored<Array<{ id: string; ownerId: string }>>('oyoconnect_businesses', [])
+    const businesses = getStored<Array<{ id: string; ownerId: string }>>('damyra_businesses', [])
     return businesses.some((b) => b.id === businessId && b.ownerId === user.id)
   }
 
@@ -382,3 +389,4 @@ export class DevAuthRepository implements AuthRepository {
 }
 
 export const devAuthRepository = new DevAuthRepository()
+

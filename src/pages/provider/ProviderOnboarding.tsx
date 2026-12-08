@@ -35,7 +35,7 @@ export default function ProviderOnboarding() {
         <span className="provider-onboarding__icon"><Briefcase size={32} /></span>
         <h1 className="provider-onboarding__title">Become a Service Provider</h1>
         <p className="provider-onboarding__subtitle">
-          Turn your skills into opportunities. Your single OyoConnect account already covers this —
+          Turn your skills into opportunities. Your single DAMYRA account already covers this —
           just switch on the provider workspace.
         </p>
 

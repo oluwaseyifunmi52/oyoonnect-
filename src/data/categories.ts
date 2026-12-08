@@ -188,7 +188,7 @@ export const categories: Category[] = [
     name: 'Schools',
     slug: 'schools',
     icon: 'graduation-cap',
-    description: 'Find schools, colleges, training centres, and educational services across Oyo State.',
+    description: 'Find schools, colleges, training centres, and educational services across Nigeria.',
   },
   {
     id: 'daycare',

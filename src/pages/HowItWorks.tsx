@@ -8,7 +8,7 @@ const steps = [
     step: 'Step 1',
     title: 'Search for what you need',
     description:
-      'Type a service like "mechanic" or "jollof rice", then pick your town or city. Our directory covers every major part of Oyo State.',
+      'Type a service like "mechanic" or "jollof rice", then pick your state, town, or city anywhere in Nigeria.',
   },
   {
     icon: BadgeCheck,
@@ -43,7 +43,7 @@ const perks = [
     icon: Store,
     title: 'Local first',
     description:
-      'Everything is built around Oyo State — from Ibadan to Iseyin and beyond.',
+      'Everything is built for communities across Nigeria.',
   },
 ]
 
@@ -53,7 +53,7 @@ function HowItWorks() {
       <div className="container container--narrow">
         <SectionHeading
           eyebrow="Simple by design"
-          title="How OyoConnect works"
+          title="How DAMYRA works"
           subtitle="We make finding local services as easy as searching, comparing and contacting."
         />
 
@@ -86,7 +86,7 @@ function HowItWorks() {
         </div>
 
         <div className="page-cta">
-          <h2 className="page-cta__title">Own a business in Oyo State?</h2>
+          <h2 className="page-cta__title">Own a business in Nigeria?</h2>
           <p className="page-cta__text">
             Get listed for free and let customers find you.
           </p>

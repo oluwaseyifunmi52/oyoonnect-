@@ -95,7 +95,7 @@ export function JobForm({ initialData, onSubmit, onCancel, isEditing = false }: 
         title={isEditing ? 'Edit Job Posting' : 'Create New Job Posting'}
         subtitle={isEditing
           ? 'Update your job details below. Changes will be reviewed before going live.'
-          : 'Fill in the details below to post a job on OyoConnect. Free to post, takes about 10 minutes.'}
+          : 'Fill in the details below to post a job on DAMYRA. Free to post, takes about 10 minutes.'}
       />
 
       <SectionHeading

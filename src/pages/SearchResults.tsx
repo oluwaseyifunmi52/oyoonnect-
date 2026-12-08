@@ -206,7 +206,7 @@ function SearchResults() {
               title={hasAnyFilters ? 'No businesses match your search' : 'No businesses listed yet'}
               description={hasAnyFilters
                 ? 'Try a different keyword, clear some filters, or explore the full directory.'
-                : 'Be the first to add a business in Oyo State.'}
+                : 'Be the first to add a business in Nigeria.'}
               action={
                 <ButtonLink to={hasAnyFilters ? '/search' : '/owner/add-business'} variant="primary">
                   {hasAnyFilters ? 'Clear all filters' : 'List your business'}

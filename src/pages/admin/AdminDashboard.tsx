@@ -107,7 +107,7 @@ function AdminDashboard() {
     <>
       <DashboardHeader
         title="Admin Dashboard"
-        subtitle="Monitor OyoConnect platform operations."
+        subtitle="Monitor DAMYRA platform operations."
       />
 
       <section className="dash-section" aria-label="Overview">
